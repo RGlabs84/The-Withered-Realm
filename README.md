@@ -30,6 +30,6 @@ No vanilla game files, ripped assets, proprietary DLLs or recorded vanilla anima
 
 ## Licence
 
-Original source code is intended to be MIT-licensed. **An MIT licence does not automatically cover imported, generated or third-party art assets.** Redistribution rights for each asset must be verified and listed in [ASSET_LICENSES.md](ASSET_LICENSES.md) before publication. The licence file will be added after the initial content review.
+Original source code is intended to be MIT-licensed. **An MIT licence does not automatically cover imported, generated or third-party art assets.** Redistribution rights for each asset must be verified and listed in [ASSET_LICENSES.md](ASSET_LICENSES.md) before publication. The repository includes an MIT licence for original software; individual art and third-party materials remain subject to the separate asset-rights review.
 
 This is a fan-made community project and is not affiliated with or endorsed by Iron Gate or Coffee Stain Publishing.
