@@ -20,11 +20,11 @@ See [ROADMAP.md](ROADMAP.md) for the complete feature checklist and [docs/DESIGN
 
 We welcome help with C#, Unity, asset bundles, Blender modelling, rigging, textures, environment and dungeon design, testing, balancing, documentation and concept art. Check [GitHub Issues](https://github.com/midgetalien/The-Withered-Realm/issues), read [CONTRIBUTING.md](CONTRIBUTING.md), and discuss scope before making major design changes.
 
-**Asset status:** The developer is organising a library of original Meshy models, renders, icons and concept art. These are **not uploaded yet**. Some finished models have not been integrated into the game. See [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) and [ASSET_LICENSES.md](ASSET_LICENSES.md).
+**Asset status:** The original C# plugin source is uploaded; the required original Unity asset bundle is withheld pending asset review. The developer is organising a library of original Meshy models, renders, icons and concept art. These are **not uploaded yet**. Some finished models have not been integrated into the game. See [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) and [ASSET_LICENSES.md](ASSET_LICENSES.md).
 
 ## Development stack
 
-Valheim on PC; C# / BepInEx / Jötunn; Expand World / Expand World Data; Unity asset bundles; Blender; Meshy for asset generation. Exact compatible versions and local installation procedures will be documented and verified when the source projects are uploaded.
+Valheim on PC; C# / BepInEx / Jötunn; Expand World / Expand World Data; Unity asset bundles; Blender; Meshy for asset generation. The original C# source is now available in [src/Weblands](src/Weblands), but the Unity project and licensed asset bundle remain to be uploaded and verified. Exact compatible versions and local installation procedures are not yet independently verified.
 
 No vanilla game files, ripped assets, proprietary DLLs or recorded vanilla animation clips should be redistributed in this repository.
 
