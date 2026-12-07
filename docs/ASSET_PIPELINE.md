@@ -75,6 +75,16 @@ The Root Troll has original modelling work and rigging/weight painting based on 
 - Verify Meshy plans/terms and any third-party image/reference licensing **before public upload**.
 - Track each asset's status and remaining tasks in GitHub Issues.
 
+## Things a rebuild must never change
+
+Some details of a published prefab are written into every world save that has used it. Changing them in a later Unity build does not produce a visual difference: it corrupts or deletes what players have already built, mined or stored. Treat all of these as fixed from the first release that ships them.
+
+- **Prefab names are save keys.** A world stores each placed object and each inventory item by prefab name, and a server that cannot resolve a saved name deletes that object permanently. Never rename, remove or reuse a published prefab name. The authoritative list is `WeblandsIds` in the plugin source.
+- **Mineable rock hit areas are stored by index.** A `MineRock` vein, such as the Gloam Ore vein, records the remaining health of each hit area against its position in the prefab's area list. Once a vein has shipped, never change the number of areas and never reorder them: a partly mined vein in an existing save would come back with its damage on the wrong chunks. Adding an area to a published model counts as reordering.
+- **Unity `.meta` GUIDs.** Re-importing an asset without its `.meta` file gives it a new GUID and silently breaks every material, prefab and scene reference to it.
+
+If a change to one of these is genuinely needed, it is a new prefab under a new name, not an edit to the old one.
+
 ## Model-specific notes
 
 - Brood Husk has already been modelled; focus future tasks on asset review, rigging, Unity import and creature implementation rather than asking for a new concept.
