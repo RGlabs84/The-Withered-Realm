@@ -10,8 +10,8 @@ Five Unity-authored Duskwood prefabs exist in the owner's uploaded `Prefabs.zip`
 | `DuskwoodStump_Weblands.prefab` | 5,841 bytes | Cut stump visual |
 | `DuskwoodTree_Weblands.prefab` | 6,201 bytes | Harvestable tree visual |
 
-The corresponding `.prefab.meta` files **are already committed and have been verified against the uploaded ZIP**. Four other Weblands folder metadata files (`Animations.meta`, `AssetBundles.meta`, `Models.meta`, `Textures.meta`) supplied in `Weblands(1).zip` are committed and verified too.
+The five `.prefab` YAML files and their corresponding `.prefab.meta` files **are committed and were verified against the supplied original files**. Four other Weblands folder metadata files (`Animations.meta`, `AssetBundles.meta`, `Models.meta`, `Textures.meta`) supplied in `Weblands(1).zip` are committed and verified too.
 
-**The actual five `.prefab` YAML files have not yet been committed.** A attempted text transfer could not be validated, so it was not published. Do not assume this folder contains a working Unity prefab collection until those files and their referenced GLB models and materials are imported with their original GUIDs.
+**The five `.prefab` YAML files have now been committed (7 December 2026), with matching Git blob hashes verified against the uploaded originals.** Unity still needs the associated GLB models, materials and texture assets with their original GUIDs; these are not all committed yet, so a full playable Unity rebuild is still pending.
 
 The public repository intentionally excludes Root Troll rigging and animation experiments until approved for gameplay integration and redistribution.
