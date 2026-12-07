@@ -22,3 +22,10 @@ The texture PNGs must be transferred as original binaries to this directory via 
 Total original PNG bytes: 26,816,146. The Unity project uses these textures in six Duskwood materials. The `_Normal` maps are imported as normal textures, not colour textures. The original importer settings distinguish the maps; do not discard them.
 
 These files do not include Root Troll assets.
+
+## Verification of individual PNG uploads (7 December 2026)
+
+The owner also supplied all 12 PNGs individually. A local pixel-by-pixel comparison against the archived `Textures.zip` originals confirmed **identical pixel data and dimensions for all twelve textures**. Four individual files (the CutSurface pair and Duskwood pair) are byte-for-byte identical; the other eight have different PNG byte encodings and file sizes, despite identical pixels.
+
+For reproducibility, the SHA-256 hashes in the inventory above continue to refer to the **original files in `Textures.zip`**. The individual PNGs are visually equivalent but must not be mistaken for byte-identical versions. **Neither set of PNG binaries is committed to GitHub yet**, because this connection cannot reliably transmit the binary bytes.
+
