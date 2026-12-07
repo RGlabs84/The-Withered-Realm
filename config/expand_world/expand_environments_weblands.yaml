@@ -1,0 +1,98 @@
+- name: Weblands_Gloom
+  isCold: false
+  isColdAtNight: true
+  alwaysDark: false
+  windMin: 0.1
+  windMax: 0.6
+  rainCloudAlpha: 2.0
+  colorAmbientDay: 0.42, 0.43, 0.46
+  colorAmbientNight: 0.20, 0.20, 0.25
+  colorSunMorning: 0.88, 0.92, 1.0
+  colorSunDay: 0.78, 0.80, 0.84
+  colorSunEvening: 0.92, 0.80, 0.94
+  colorSunNight: 0.48, 0.46, 0.52
+  colorFogMorning: 0.34, 0.38, 0.44
+  colorFogDay: 0.33, 0.35, 0.38
+  colorFogEvening: 0.36, 0.32, 0.40
+  colorFogNight: 0.09, 0.09, 0.13
+  colorFogSunMorning: 0.40, 0.44, 0.50
+  colorFogSunDay: 0.33, 0.35, 0.38
+  colorFogSunEvening: 0.43, 0.36, 0.46
+  colorFogSunNight: 0.09, 0.09, 0.13
+  fogDensityMorning: 0.025
+  fogDensityDay: 0.035
+  fogDensityEvening: 0.025
+  fogDensityNight: 0.045
+  lightIntensityDay: 0.8
+  sunAngle: 45
+  auroraColors:
+  - 0, 1, 1, 1
+  - 1, 1, 1, 1
+  lightIntensityNight: 0.4
+  particles: Clear
+- name: Weblands_Fog
+  isCold: false
+  isColdAtNight: true
+  alwaysDark: false
+  windMin: 0.1
+  windMax: 0.6
+  rainCloudAlpha: 2.0
+  colorAmbientDay: 0.42, 0.43, 0.46
+  colorAmbientNight: 0.20, 0.20, 0.25
+  colorSunMorning: 0.88, 0.92, 1.0
+  colorSunDay: 0.78, 0.80, 0.84
+  colorSunEvening: 0.92, 0.80, 0.94
+  colorSunNight: 0.48, 0.46, 0.52
+  colorFogMorning: 0.34, 0.38, 0.44
+  colorFogDay: 0.30, 0.35, 0.41
+  colorFogEvening: 0.36, 0.32, 0.40
+  colorFogNight: 0.09, 0.09, 0.13
+  colorFogSunMorning: 0.40, 0.44, 0.50
+  colorFogSunDay: 0.30, 0.35, 0.41
+  colorFogSunEvening: 0.43, 0.36, 0.46
+  colorFogSunNight: 0.09, 0.09, 0.13
+  fogDensityMorning: 0.045
+  fogDensityDay: 0.065
+  fogDensityEvening: 0.045
+  fogDensityNight: 0.065
+  lightIntensityDay: 0.8
+  sunAngle: 45
+  auroraColors:
+  - 0, 1, 1, 1
+  - 1, 1, 1, 1
+  lightIntensityNight: 0.4
+  particles: Clear
+- name: Weblands_Rain
+  isCold: false
+  isColdAtNight: true
+  alwaysDark: false
+  windMin: 0.1
+  windMax: 0.3
+  rainCloudAlpha: 2.0
+  colorAmbientDay: 0.38, 0.42, 0.47
+  colorAmbientNight: 0.20, 0.20, 0.25
+  colorSunMorning: 0.88, 0.92, 1.0
+  colorSunDay: 0.70, 0.76, 0.84
+  colorSunEvening: 0.92, 0.80, 0.94
+  colorSunNight: 0.48, 0.46, 0.52
+  colorFogMorning: 0.34, 0.38, 0.44
+  colorFogDay: 0.30, 0.35, 0.41
+  colorFogEvening: 0.36, 0.32, 0.40
+  colorFogNight: 0.09, 0.09, 0.13
+  colorFogSunMorning: 0.40, 0.44, 0.50
+  colorFogSunDay: 0.30, 0.35, 0.41
+  colorFogSunEvening: 0.43, 0.36, 0.46
+  colorFogSunNight: 0.09, 0.09, 0.13
+  fogDensityMorning: 0.025
+  fogDensityDay: 0.03
+  fogDensityEvening: 0.025
+  fogDensityNight: 0.045
+  lightIntensityDay: 0.7
+  sunAngle: 45
+  auroraColors:
+  - 0, 1, 1, 1
+  - 1, 1, 1, 1
+  lightIntensityNight: 0.4
+  particles: SwampRain
+  isWet: true
+  ambientVol: 0.2
