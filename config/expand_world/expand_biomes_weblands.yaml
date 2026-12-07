@@ -1,0 +1,14 @@
+- biome: Weblands
+  name: Weblands
+  terrain: BlackForest
+  environments:
+  - environment: Weblands_Gloom
+    weight: 5
+  - environment: Weblands_Fog
+    weight: 2
+  - environment: Weblands_Rain
+    weight: 1
+  colorMap: 0.502, 0.353, 0.612, 1
+  colorTerrain: 1, 0, 0, 0
+  musicDay: swamp
+  musicNight: swamp
