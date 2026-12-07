@@ -39,8 +39,9 @@ internal sealed class ExampleFeature : IWeblandsFeature
 
 3. Add it in `WeblandsPlugin.StartRegistry()`: `WeblandsRegistry.AddFeature(new ExampleFeature());`
 
-The registry runs once per session, on Jotunn's `OnVanillaPrefabsAvailable` (main menu), after Duskwood's handler, so
-`ctx.Get("Duskwood_Weblands")` works. Clones are idempotent by name. One summary line is logged per run:
+The registry runs once per session, on Jotunn's `OnVanillaPrefabsAvailable` (main menu). Do not rely on its order against
+Duskwood's handler: look up anything you depend on with `ctx.Require("Duskwood_Weblands")`, which finds it by name and
+logs an ERROR (and stops your stage) if it is missing. Clones are idempotent by name. One summary line is logged per run:
 `Weblands registry: N features, X identity OK, Y visuals OK, Z failed`.
 
 ## Identity first, looks second

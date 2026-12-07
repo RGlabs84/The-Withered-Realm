@@ -64,13 +64,23 @@ namespace Weblands.Core
         internal GameObject GetVanilla(string prefabName)
         {
             if (string.IsNullOrEmpty(prefabName)) throw new ArgumentException("Donor prefab name is empty.");
-            GameObject prefab = _backend.FindPrefab(prefabName);
-            if (!prefab)
-                throw new InvalidOperationException("Donor prefab '" + prefabName + "' not found. Check the name against the game version.");
-            return prefab;
+            return Require(prefabName);
         }
 
-        // Any registered prefab, ours included (Duskwood_Weblands too: Duskwood registers before the registry runs).
+        // For a prefab this feature depends on (Duskwood_Weblands, a vanilla donor, another feature's clone).
+        // Looks it up by name, so nothing relies on handler order. A missing prefab logs an explicit ERROR and
+        // throws, so only the calling feature's stage stops, loudly.
+        internal GameObject Require(string prefabName)
+        {
+            GameObject prefab = Get(prefabName);
+            if (prefab) return prefab;
+            string message = "Required prefab '" + prefabName + "' not found. Check the name against the game version, "
+                + "and that whatever registers it has run.";
+            Log.LogError("Weblands registry: " + message);
+            throw new InvalidOperationException(message);
+        }
+
+        // Any registered prefab, ours included (Duskwood_Weblands too). Null if missing; use Require for a dependency.
         // Null if missing.
         internal GameObject Get(string prefabName)
         {
