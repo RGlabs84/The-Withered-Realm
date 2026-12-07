@@ -22,15 +22,19 @@ namespace Weblands
         {
             Logger.LogInfo("Weblands is loading...");
 
+            // Without the bundle the prefabs still register, with their
+            // vanilla looks, so saved Duskwood objects are never deleted.
             if (!LoadAssetBundle())
             {
                 Logger.LogError("Weblands asset loading failed.");
-                return;
             }
 
             PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
 
-            Logger.LogInfo("Weblands loaded successfully.");
+            if (WeblandsAssets != null)
+                Logger.LogInfo("Weblands loaded successfully.");
+            else
+                Logger.LogWarning("Weblands loaded without its asset bundle; Duskwood keeps the vanilla looks.");
         }
 
         private void RegisterItems()
