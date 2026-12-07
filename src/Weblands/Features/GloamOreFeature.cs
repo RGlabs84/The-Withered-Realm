@@ -37,7 +37,7 @@ namespace Weblands.Features
      *   └── areas                        empty Transform
      *       ├── area_0                   MeshFilter + MeshRenderer + MeshCollider (or Box/Sphere collider), one chunk of the vein
      *       ├── area_1                   same
-     *       └── area_<n>                 same (3 to 6 chunks suggested; the chunks together should cover the base model's shape)
+     *       └── area_<n>                 same; 6 chunks, area_0..area_5 (the owner's choice), together covering the base model's shape
      *
      * Rules:
      *  - Each area's Collider and MeshRenderer must be on the SAME GameObject (MineRock reads GetComponents<MeshRenderer>() from
