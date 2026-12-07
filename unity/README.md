@@ -23,6 +23,9 @@ The ZIP contained **133 entries**, approximately **130 MB uncompressed**, with G
 
 ## Current publication status
 
+**Latest asset import (7 Dec 2026):** all six `unity/Assets/Weblands/Materials/*.mat` and their matching `.meta` files are committed and verified against `Materials.zip`; `Animations.zip` and `AssetBundles(1).zip` contained only empty subfolders (their `.meta` files were previously committed). The Icons, Models, and Textures payloads remain outstanding; those are required to resolve the full Unity material/prefab references.
+
+
 **Uploaded and verified from the owner's smaller ZIPs:** `unity/Packages/manifest.json`, `unity/Packages/packages-lock.json`, and `unity/ProjectSettings/ProjectVersion.txt` (Unity editor `6000.0.85f2`). The rest of `ProjectSettings` is being held for safe import and organisation-identifier review; its original files remain in the owner-provided ZIP.
 
 The source archive was inspected, but **its binary models, textures, prefabs and complete `.meta` GUID set are not committed here yet**. The GitHub connection used to author documentation cannot safely perform this entire binary file/Unity metadata transfer in one operation.
