@@ -63,7 +63,7 @@ namespace Weblands
                 }
 
                 using (Stream stream =
-                    assembly.GetManifestResourceStream(resourceNametM
+                    assembly.GetManifestResourceStream(resourceName))
                 {
                     using (MemoryStream memory = new MemoryStream())
                     {
