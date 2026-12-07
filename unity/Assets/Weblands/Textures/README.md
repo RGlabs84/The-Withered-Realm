@@ -1,6 +1,6 @@
 # Duskwood optimised textures
 
-The owner's 7 December 2026 `Textures.zip` contains the twelve original PNG textures below, arranged as six albedo/normal pairs. **All twelve original `.png.meta` importer settings plus `Textures/Optimised.meta` have been uploaded and their Git object hashes verified against the ZIP**. No texture PNG binaries have been uploaded via the text-only GitHub connection.
+The owner's 7 December 2026 `Textures.zip` contains the twelve original PNG textures below, arranged as six albedo/normal pairs. **All twelve original `.png.meta` importer settings plus `Textures/Optimised.meta` have been uploaded and their Git object hashes verified against the ZIP**. All twelve original PNG binaries from `Textures.zip` were committed on 7 December 2026 and verified against the SHA-256 hashes below.
 
 The texture PNGs must be transferred as original binaries to this directory via GitHub Desktop, preserving the filenames and GUID files. **Do not replace the PNGs with generated previews or recompressed versions.** Git LFS may track these PNGs according to the repository configuration; confirm LFS has been installed before adding them.
 
@@ -27,5 +27,5 @@ These files do not include Root Troll assets.
 
 The owner also supplied all 12 PNGs individually. A local pixel-by-pixel comparison against the archived `Textures.zip` originals confirmed **identical pixel data and dimensions for all twelve textures**. Four individual files (the CutSurface pair and Duskwood pair) are byte-for-byte identical; the other eight have different PNG byte encodings and file sizes, despite identical pixels.
 
-For reproducibility, the SHA-256 hashes in the inventory above continue to refer to the **original files in `Textures.zip`**. The individual PNGs are visually equivalent but must not be mistaken for byte-identical versions. **Neither set of PNG binaries is committed to GitHub yet**, because this connection cannot reliably transmit the binary bytes.
+For reproducibility, the SHA-256 hashes in the inventory above continue to refer to the **original files in `Textures.zip`**. The individual PNGs are visually equivalent but must not be mistaken for byte-identical versions. The committed PNGs are the **original `Textures.zip` files**, byte-for-byte matching the hashes above.
 
