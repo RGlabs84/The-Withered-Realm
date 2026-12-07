@@ -16,6 +16,10 @@ Our ambition is an **alternative Swamp-tier progression route**, with Gloamsteel
 
 See [ROADMAP.md](ROADMAP.md) for the complete feature checklist and [docs/DESIGN_BIBLE.md](docs/DESIGN_BIBLE.md) for the gameplay direction. More specific design notes live in [docs/CREATURES.md](docs/CREATURES.md), [docs/FOOD_AND_MEAD.md](docs/FOOD_AND_MEAD.md), [docs/BROODMOTHER.md](docs/BROODMOTHER.md), and [docs/PROGRESSION.md](docs/PROGRESSION.md).
 
+## Installation and required dependencies
+
+**Important:** A full playable GitHub release has not yet been uploaded. When a tested package is available, players will need **BepInEx, Jötunn and Expand World Data**. They must also enable **seven** EWD data categories in their local config; otherwise the biome, locations, vegetation or spawns may be missing. See [Installation and Requirements](docs/INSTALLATION.md) for the exact versions used during development, required YAML paths, and the seven `On` settings.
+
 ## Join the project
 
 We welcome help with C#, Unity, asset bundles, Blender modelling, rigging, textures, environment and dungeon design, testing, balancing, documentation and concept art. Check [GitHub Issues](https://github.com/midgetalien/The-Withered-Realm/issues), read [CONTRIBUTING.md](CONTRIBUTING.md), and discuss scope before making major design changes.
