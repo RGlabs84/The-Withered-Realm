@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Weblands.Core
 {
     // The seam between the registry and the modding framework. Today: JotunnBackend (Jotunn 2.30.3).
-    // Track J replaces it with a Harmony-only backend; feature code and the public API do not change.
+    // A possible Harmony-only backend (see issue #22) could replace it; feature code and the public API would not change.
     // Implementations throw on failure (with a message saying what failed) and never return a half-registered clone.
     internal interface IRegistryBackend
     {

@@ -51,6 +51,8 @@ namespace Weblands.Core
         // Valheim shaders such as Custom/Creature cannot be Shader.Find-ed, so cloning is the way to get them.
         // The clone gets identity texture tiling (_MainTex_ST and friends) and no emission
         // (colour black, map null, _EMISSION off, GI flag EmissiveIsBlack). Throws if no material uses the shader.
+        // Custom/Vegetation callers: that shader's emissive texture is _EmissiveTex, which this does not touch, and a
+        // null emissive texture reads as white there. Set _EmissiveTex to a black texture yourself.
         internal static Material CloneDonorMaterial(GameObject donor, string shaderName)
         {
             if (!donor) throw new ArgumentNullException("donor");
@@ -72,6 +74,8 @@ namespace Weblands.Core
                 + " (shaders found: " + (seen.Count == 0 ? "none" : string.Join(", ", seen.ToArray())) + ").");
         }
 
+        // Clears _EmissionColor/_EmissionMap/_EMISSION only. Custom/Vegetation's _EmissiveTex is the caller's job
+        // (set it to black): see CloneDonorMaterial.
         private static Material PrepareClone(Material source)
         {
             Material material = new Material(source) { name = source.name + "_weblands" };

@@ -1,8 +1,7 @@
 # Weblands.Core: the registry
 
 Features register through `WeblandsRegistry`; they never call Jotunn. The only Jotunn calls are in `JotunnBackend.cs`,
-behind `IRegistryBackend`, so a Harmony-only backend (Track J) can replace it without changing feature code.
-The contract is `_local/REGISTRY-CONTRACT.md` (outside the repo).
+behind `IRegistryBackend`, so a possible Harmony-only backend (see issue #22) could replace it without changing feature code.
 
 ## Plugging a feature in
 
