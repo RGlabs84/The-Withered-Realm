@@ -19,11 +19,9 @@ namespace Weblands.Features
         internal const string OreIcon = "assets/weblands/icons/gloamore.png";
         internal const string IngotIcon = "assets/weblands/icons/gloamsteelingot.png";
 
-        // Optional donor shader per model. null = keep the bundle's own material.
-        // When set, Visuals.CloneDonorMaterial(donor, shader) is used and the bundle's _MainTex/_BumpMap are copied onto it.
-        // Verify at runtime: the donors' shader names are logged at startup ("donor shaders" lines); set these from that log if wanted.
-        internal const string VeinDonorShader = null;
-        internal const string ItemDonorShader = null;
+        // Materials: the bundle's own materials are used as they are. The donors (MineRock_Iron "iron_ore", IronScrap, Iron)
+        // use Unity's built-in Standard shader in 1.0.32, the same shader the bundle materials use, so there is no
+        // Valheim-only shader to borrow from a donor material.
     }
 
     /*
@@ -47,7 +45,7 @@ namespace Weblands.Features
      *  - Area colliders must NOT be triggers. A non-convex MeshCollider is fine (no Rigidbody). Keep collider meshes simple.
      *  - Area renderers may be left enabled in Unity; the code turns them off at load (MineRock turns them on after the first break).
      *  - Layers and tags do not matter: the code copies the donor's area/base layers.
-     *  - Materials: whatever the bundle ships is kept unless GloamOreAssets.VeinDonorShader is set.
+     *  - Materials: whatever the bundle ships is kept (Standard shader, like the vanilla iron vein).
      *  - Once released, KEEP THE NUMBER AND ORDER OF AREAS STABLE: a partly mined vein in a save stores health by area index.
      *
      * Items (gloamore_weblands, gloamsteelingot_weblands): a plain model (MeshFilter + MeshRenderer, pivot at the centre, sized
@@ -69,7 +67,7 @@ namespace Weblands.Features
         private const string VeinName = "$piece_gloamorevein_weblands";
 
         // Donor drop entries that become Gloam Ore. Everything else (Stone) is kept as the donor has it.
-        // Verify at runtime: the resulting drop table is logged at startup.
+        // MineRock_Iron (1.0.32) drops, rolled 1-2 times per hit area: IronOre 1 (weight 0.5) or Stone 1 (weight 1).
         private static readonly string[] DonorOreDrops = { "IronOre", "IronScrap" };
 
         // Used only if the donor table has no iron entry to replace. PROVISIONAL (see docs/DESIGN_BIBLE.md, iron-equivalent).
@@ -84,11 +82,9 @@ namespace Weblands.Features
             // items are still complete: named, translated and smeltable.
 
             // 1. Items. Donors are iron-tier, so stack size, weight and "not teleportable" start iron-equivalent.
-            //    Verify at runtime: the values are logged at startup.
+            //    1.0.32: IronScrap weight 10, stack 30; Iron weight 12, stack 30; neither teleportable.
             GameObject ore = ctx.CloneItem(WeblandsIds.GloamOre, OreDonor, OreName, OreDesc);
-            GameObject ingot = ctx.CloneItem(WeblandsIds.GloamsteelIngot, IngotDonor, IngotName, IngotDesc);
-            LogItem(ctx, ore);
-            LogItem(ctx, ingot);
+            ctx.CloneItem(WeblandsIds.GloamsteelIngot, IngotDonor, IngotName, IngotDesc);
 
             // 2. Smelter.
             ctx.AddSmelterConversion("smelter", WeblandsIds.GloamOre, WeblandsIds.GloamsteelIngot);
@@ -113,37 +109,17 @@ namespace Weblands.Features
 
             rock.m_name = VeinName;
             // PROVISIONAL: keep the donor's m_minToolTier (1 = Bronze pickaxe; Antler 0 / Bronze 1 / Iron 2). Question for the author on #2.
-            // Health and damage modifiers are the donor's too. Verify at runtime: tier, health and drops are logged below.
+            // Health and damage modifiers are the donor's too (1.0.32: 40 per hit area, pickaxe damage only). With the bundle
+            // model, ApplyVeinVisual rescales health and drop rolls to the new number of hit areas (see ScaleToAreaCount).
             rock.m_dropItems = BuildDropTable(ctx, rock.m_dropItems, ore);
             ctx.Log.LogInfo($"[{Name}] {WeblandsIds.GloamOreVein}: minToolTier {rock.m_minToolTier}, health {rock.m_health}, drops {Describe(rock.m_dropItems)}");
-        }
-
-        // For GloamOreAssets.*DonorShader: which shaders the donor's renderers use.
-        private void LogDonorShaders(RegistryContext ctx, string donorName)
-        {
-            GameObject donor = ctx.Get(donorName);
-            if (donor == null) return;
-            var names = new List<string>();
-            foreach (Renderer r in donor.GetComponentsInChildren<Renderer>(true))
-                foreach (Material m in r.sharedMaterials)
-                    if (m != null && m.shader != null && !names.Contains(m.shader.name)) names.Add(m.shader.name);
-            ctx.Log.LogInfo($"[{Name}] donor shaders of {donorName}: {(names.Count == 0 ? "(none)" : string.Join(", ", names.ToArray()))}");
-        }
-
-        private void LogItem(RegistryContext ctx, GameObject item)
-        {
-            ItemDrop.ItemData.SharedData shared = item.GetComponent<ItemDrop>().m_itemData.m_shared;
-            ctx.Log.LogInfo($"[{Name}] {item.name}: stack {shared.m_maxStackSize}, weight {shared.m_weight}, teleportable {shared.m_teleportable}");
         }
 
         public void ApplyVisuals(RegistryContext ctx)
         {
             // Each part is independent: a missing asset leaves that prefab with the donor look.
-            LogDonorShaders(ctx, VeinDonor);
-            LogDonorShaders(ctx, OreDonor);
-            LogDonorShaders(ctx, IngotDonor);
-            ApplyItemVisual(ctx, WeblandsIds.GloamOre, OreDonor, GloamOreAssets.OrePrefab, GloamOreAssets.OreIcon);
-            ApplyItemVisual(ctx, WeblandsIds.GloamsteelIngot, IngotDonor, GloamOreAssets.IngotPrefab, GloamOreAssets.IngotIcon);
+            ApplyItemVisual(ctx, WeblandsIds.GloamOre, GloamOreAssets.OrePrefab, GloamOreAssets.OreIcon);
+            ApplyItemVisual(ctx, WeblandsIds.GloamsteelIngot, GloamOreAssets.IngotPrefab, GloamOreAssets.IngotIcon);
             ApplyVeinVisual(ctx);
         }
 
@@ -199,7 +175,7 @@ namespace Weblands.Features
 
         // ---------------------------------------------------------------- item visuals
 
-        private void ApplyItemVisual(RegistryContext ctx, string prefabName, string donorName, string modelPath, string iconPath)
+        private void ApplyItemVisual(RegistryContext ctx, string prefabName, string modelPath, string iconPath)
         {
             GameObject item = ctx.Get(prefabName);
             if (item == null)
@@ -230,7 +206,6 @@ namespace Weblands.Features
             foreach (Collider collider in visual.GetComponentsInChildren<Collider>(true))
                 collider.enabled = false;
 
-            ApplyDonorShader(ctx, ctx.GetVanilla(donorName), visual, GloamOreAssets.ItemDonorShader);
             ctx.Log.LogInfo($"[{Name}] {prefabName}: bundle model attached under '{attachPath ?? "(root)"}'.");
         }
 
@@ -308,10 +283,10 @@ namespace Weblands.Features
             if (donorBase != null && donorBase != vein && donorBase != donorAreaRoot)
                 UnityEngine.Object.DestroyImmediate(donorBase);
 
-            ApplyDonorShader(ctx, ctx.GetVanilla(VeinDonor), visual, GloamOreAssets.VeinDonorShader);
-
             int areaCount = newAreas.GetComponentsInChildren<Collider>(true).Length;
-            ctx.Log.LogInfo($"[{Name}] {WeblandsIds.GloamOreVein}: bundle vein attached, {areaCount} hit areas, area layer {LayerMask.LayerToName(areaLayer)}.");
+            ScaleToAreaCount(ctx, rock, CountDonorAreas(donorColliders, donorAreaRoot, vein), areaCount);
+            ctx.Log.LogInfo($"[{Name}] {WeblandsIds.GloamOreVein}: bundle vein attached, {areaCount} hit areas, area layer {LayerMask.LayerToName(areaLayer)}, "
+                + $"health {rock.m_health} per area, drops {Describe(rock.m_dropItems)}.");
             Visuals.Dump(WeblandsIds.GloamOreVein, vein, ctx.Log);
         }
 
@@ -358,36 +333,30 @@ namespace Weblands.Features
                 SetLayerRecursive(child.gameObject, layer);
         }
 
-        private static readonly string[] CopiedTextures = { "_MainTex", "_BumpMap" };
-
-        private static void ApplyDonorShader(RegistryContext ctx, GameObject donor, GameObject visual, string shaderName)
+        // The donor's hit areas: its colliders under m_areaRoot, or under the root when m_areaRoot is null
+        // (MineRock_Iron in 1.0.32: null, 24 sphere colliders "stone".."stone (23)").
+        private static int CountDonorAreas(Collider[] donorColliders, GameObject donorAreaRoot, GameObject vein)
         {
-            if (string.IsNullOrEmpty(shaderName) || donor == null) return; // keep the bundle material
+            int n = 0;
+            foreach (Collider c in donorColliders)
+                if (c != null && (donorAreaRoot == null || c.transform.IsChildOf(donorAreaRoot.transform))) n++;
+            return n;
+        }
 
-            foreach (Renderer renderer in visual.GetComponentsInChildren<Renderer>(true))
-            {
-                Material[] mats = renderer.sharedMaterials;
-                for (int i = 0; i < mats.Length; i++)
-                {
-                    Material source = mats[i];
-                    Material clone;
-                    try
-                    {
-                        clone = Visuals.CloneDonorMaterial(donor, shaderName); // throws if the donor has no such shader
-                    }
-                    catch (InvalidOperationException e)
-                    {
-                        ctx.Log.LogWarning($"[GloamOre] {e.Message} Bundle material kept.");
-                        return;
-                    }
-                    if (source != null)
-                        foreach (string tex in CopiedTextures)
-                            if (source.HasProperty(tex) && clone.HasProperty(tex))
-                                clone.SetTexture(tex, source.GetTexture(tex));
-                    mats[i] = clone;
-                }
-                renderer.sharedMaterials = mats;
-            }
+        // MineRock rolls its whole drop table and has full health PER HIT AREA. The donor has 24 small areas; the bundle
+        // vein has a few big chunks. To keep one vein worth the same as the donor vein (about 12 ore and 24 stone, and the
+        // same total mining effort: 24 x 40 = 960 HP), health and drop rolls per area are multiplied by donor areas / our areas.
+        // PROVISIONAL (see docs/PROGRESSION.md: iron-equivalent). Runs on every peer (no headless skip): the values must match.
+        private void ScaleToAreaCount(RegistryContext ctx, MineRock rock, int donorAreas, int ourAreas)
+        {
+            if (donorAreas <= 0 || ourAreas <= 0 || donorAreas == ourAreas) return;
+            float factor = (float)donorAreas / ourAreas;
+            rock.m_health *= factor;
+            DropTable table = rock.m_dropItems.Clone();     // new table; the list is not changed, only the roll counts
+            table.m_dropMin = Mathf.Max(1, Mathf.RoundToInt(table.m_dropMin * factor));
+            table.m_dropMax = Mathf.Max(table.m_dropMin, Mathf.RoundToInt(table.m_dropMax * factor));
+            rock.m_dropItems = table;
+            ctx.Log.LogInfo($"[{Name}] {WeblandsIds.GloamOreVein}: {donorAreas} donor areas -> {ourAreas}, health and drop rolls x{factor:0.##}.");
         }
     }
 }
