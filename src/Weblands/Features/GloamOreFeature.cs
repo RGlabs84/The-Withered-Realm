@@ -108,7 +108,7 @@ namespace Weblands.Features
                 throw new InvalidOperationException(VeinDonor + " clone has no MineRock component");
 
             rock.m_name = VeinName;
-            // PROVISIONAL: keep the donor's m_minToolTier (1 = Bronze pickaxe; Antler 0 / Bronze 1 / Iron 2). Question for the author on #2.
+            // PROVISIONAL: keep the donor's m_minToolTier (1 = Bronze pickaxe; Antler 0 / Bronze 1 / Iron 2). Confirmed on #2.
             // Health and damage modifiers are the donor's too (1.0.32: 40 per hit area, pickaxe damage only). With the bundle
             // model, ApplyVeinVisual rescales health and drop rolls to the new number of hit areas (see ScaleToAreaCount).
             rock.m_dropItems = BuildDropTable(ctx, rock.m_dropItems, ore);
