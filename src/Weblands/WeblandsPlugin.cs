@@ -14,7 +14,7 @@ namespace Weblands
     {
         public const string PluginGUID = "weblands.core";
         public const string PluginName = "Weblands";
-        public const string PluginVersion = "0.2.8";
+        public const string PluginVersion = "0.2.12";
 
         internal static AssetBundle WeblandsAssets;
 

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.12 — pre-alpha
+
+### Fixed
+- Duskwood prefabs are now registered before their models are applied, so a missing or broken asset can no longer leave a world without them. Previously one failure anywhere in registration meant none of the four Duskwood world prefabs registered, and a server then deleted every saved Duskwood tree, log and stump permanently. A visual failure now costs appearance only: the prefab stays registered with its Birch or Wood donor look (#28).
+- The Duskwood item registers even when its model or icon is missing, so a failure there no longer takes the trees down with it (#28).
+- The plugin no longer stops loading when its asset bundle fails to load (#28).
+
+### Documentation
+- Expand World Data install notes: keeping the base spawn file, the first start with `Spawn data = On`, vegetation in already-explored worlds, and installing Weblands on the server too (#23).
+- Recorded that a Valheim update Jötunn has not caught up with can delete saved Weblands objects, and that worlds should be backed up before updating (#22).
+- Recorded the Root Troll's drops, faction and defeat key, and the project-wide creature rules behind them (#1, #26).
+- Recorded the asset details a rebuild must never change: prefab names, `MineRock` hit-area indices and Unity `.meta` GUIDs (#27).
+
 ## Unreleased — pre-alpha
 
 ### Repository
