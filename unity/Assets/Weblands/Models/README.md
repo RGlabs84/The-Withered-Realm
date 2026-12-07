@@ -2,7 +2,7 @@
 
 The 7 December 2026 owner upload `Models.zip` contains seven binary GLB models and their corresponding Unity glTFast importer `.meta` files.
 
-**Seven `.glb.meta` files have been uploaded and verified byte-for-byte** against the ZIP. **The binary `.glb` files have NOT been uploaded** through the text-only GitHub connector. They need a direct binary Git transfer (GitHub Desktop with Git LFS setup) before this Unity project can resolve the models.
+**Seven `.glb.meta` files have been uploaded and verified byte-for-byte** against the ZIP. **All seven original `.glb` binaries were committed via Git LFS on 7 December 2026** and verified against the SHA-256 hashes below.
 
 | GLB filename | Bytes | SHA-256 of original GLB |
 |---|---:|---|

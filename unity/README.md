@@ -23,14 +23,14 @@ The ZIP contained **133 entries**, approximately **130 MB uncompressed**, with G
 
 ## Current publication status
 
-**Textures.zip completed (7 Dec 2026):** 12 `Textures/Optimised/*.png.meta` files plus `Textures/Optimised.meta` committed and SHA-verified. The 12 original PNGs (26,816,146 bytes total) were committed on 7 Dec 2026 and SHA-verified. See [the texture inventory](Assets/Weblands/Textures/README.md). **All three remaining asset folders have now been inspected; the outstanding Unity asset files are PNGs, GLBs and the compiled bundle that require GitHub Desktop or another byte-preserving binary upload mechanism.**
+**Textures.zip completed (7 Dec 2026):** 12 `Textures/Optimised/*.png.meta` files plus `Textures/Optimised.meta` committed and SHA-verified. The 12 original PNGs (26,816,146 bytes total) were committed on 7 Dec 2026 and SHA-verified. See [the texture inventory](Assets/Weblands/Textures/README.md). **All Unity asset binaries (PNGs, GLBs via Git LFS, and the compiled bundle) are now committed.**
 
 **Icons.zip review (7 Dec 2026):** contains `unity/Assets/Weblands/Icons/DuskWoodIcon.png` (1,248,901 bytes, PNG 1254×1254, SHA-256 `3fb579e25b46fcd717277800326409104635e8d21f705fc32c537d3354bd0185`) and its `.meta` file. The `.meta` file was committed and its Git blob hash verified. **The original PNG was committed on 7 Dec 2026** at the same relative path as its `.meta` file, SHA-256 verified. The Unity importer marks it as a Sprite and assigns it to `weblands_assets`. Keep the original PNG dimensions and bytes; Unity's import settings control final texture resizing.
 
-**Latest asset import (7 Dec 2026):** all six `unity/Assets/Weblands/Materials/*.mat` and their matching `.meta` files are committed and verified against `Materials.zip`; `Animations.zip` and `AssetBundles(1).zip` contained only empty subfolders (their `.meta` files were previously committed). The Icons, Models, and Textures payloads remain outstanding; those are required to resolve the full Unity material/prefab references.
+**Latest asset import (7 Dec 2026):** all six `unity/Assets/Weblands/Materials/*.mat` and their matching `.meta` files are committed and verified against `Materials.zip`; `Animations.zip` and `AssetBundles(1).zip` contained only empty subfolders (their `.meta` files were previously committed). The Icons, Models and Textures payloads have since been committed (Models via Git LFS), so all Unity material and prefab references can resolve.
 
 
-**Uploaded and verified from the owner's smaller ZIPs:** `unity/Packages/manifest.json`, `unity/Packages/packages-lock.json`, and `unity/ProjectSettings/ProjectVersion.txt` (Unity editor `6000.0.85f2`). The rest of `ProjectSettings` is being held for safe import and organisation-identifier review; its original files remain in the owner-provided ZIP.
+**Uploaded and verified from the owner's smaller ZIPs:** `unity/Packages/manifest.json`, `unity/Packages/packages-lock.json`, and `unity/ProjectSettings/ProjectVersion.txt` (Unity editor `6000.0.85f2`). The remaining `ProjectSettings` files were committed on 7 Dec 2026 as originals, except `ProjectSettings.asset`, where `cloudProjectId` and `organizationId` were blanked for the public repository.
 
 The source archive was inspected, but **its binary models, textures, prefabs and complete `.meta` GUID set are not committed here yet**. The GitHub connection used to author documentation cannot safely perform this entire binary file/Unity metadata transfer in one operation.
 
@@ -40,7 +40,7 @@ The project-authoring assets contain Duskwood objects only; **Root Troll work is
 
 ## AssetBundles.zip review (7 December 2026)
 
-The separately uploaded `AssetBundles.zip` contains four files. Its two plaintext manifest files are now committed under [`unity/AssetBundles/`](AssetBundles/). Both binary files remain local and **have not been uploaded**:
+The separately uploaded `AssetBundles.zip` contains four files. Its two plaintext manifest files are now committed under [`unity/AssetBundles/`](AssetBundles/). Both binary files are now committed:
 
 | Binary | Size | SHA-256 |
 |---|---:|---|
