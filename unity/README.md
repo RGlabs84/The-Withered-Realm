@@ -47,7 +47,7 @@ The separately uploaded `AssetBundles.zip` contains four files. Its two plaintex
 | `AssetBundles/AssetBundles` | 1,574 bytes | `b8c8d0db8b4b10c2752359903ef988579b3cce3b5e4169633df23e6cd2761cd0` |
 | `AssetBundles/weblands_assets` | 11,277,890 bytes | `1a49125f9c794fabb90cd39aeda0e4024ab30cfab2b780296decfb365419717a` |
 
-The `weblands_assets.manifest` lists five project Duskwood prefabs and one Duskwood inventory icon, with no other asset-bundle dependencies. A static name scan found no Root Troll references; this is **not** conclusive proof of asset ownership. Before publication, verify the bundle was built exclusively from the project's original Unity assets. Transfer the approved `weblands_assets` binary via GitHub Desktop (or rebuild it locally from the reviewed source), rather than converting it into a text file.
+The `weblands_assets.manifest` lists five project Duskwood prefabs and one Duskwood inventory icon, with no other asset-bundle dependencies. A static name scan found no Root Troll references; this is **not** conclusive proof of asset ownership. Before publication, verify the bundle was built exclusively from the project's original Unity assets. **Both bundle binaries were committed on 7 Dec 2026** and match the SHA-256 hashes above. An identical copy of `weblands_assets` is also committed at `src/Weblands/weblands_assets`, where `Weblands.csproj` embeds it.
 
 ## Building the asset bundle
 
