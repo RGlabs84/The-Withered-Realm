@@ -15,6 +15,8 @@
 
 Version numbers describe the **local tested development stack**, not an independently verified compatibility guarantee for future Valheim versions.
 
+**EWD 1.85 and later:** the EWD 1.85.0 changelog lists “Fixes location and vegetation ID sync issues”. The development stack above is still recorded on 1.84.0; moving it to 1.85 or later is worth considering once that version has been tested with Weblands.
+
 ## Where the files go
 
 Install dependencies in the **same game/mod-manager profile** that runs The Withered Realm.
@@ -75,6 +77,8 @@ Spawn data = On
 
 **Important nuance:** `On` is a category-wide EWD setting, not a Weblands-only switch. If the player uses other mods that also define EWD data, enabling a category may affect them too. Keep their YAMLs and settings intact. The currently unused EWD categories (e.g. Dungeon data, Room data, Territory data, Events and Alt biome data) do **not** need to be forcibly changed for this seven-file Weblands configuration.
 
+**Keep the base spawn file.** With `Spawn data = On`, EWD replaces the vanilla spawn lists with the merged contents of every `expand_spawns*.yaml` file. The base `expand_spawns.yaml`, which EWD writes with the vanilla spawn entries when it does not exist yet, must therefore stay in place beside `expand_spawns_weblands.yaml`. Emptying or replacing it removes the vanilla spawns from the world.
+
 ### Confirm files are being loaded
 
 With the correct dependencies, plugin and YAML files installed:
@@ -86,11 +90,14 @@ With the correct dependencies, plugin and YAML files installed:
 
 If a biome does not show, check **`World data`** and **`Biome data`** first, the YAML file path/suffixes, mod profile, and the error log. Altering generation settings after areas have already been generated may not update that terrain automatically; test with a new world before diagnosing the distribution.
 
+**Existing worlds:** EWD vegetation changes only affect areas nobody has visited yet. To get new Weblands vegetation in areas that have already been explored, use the [Upgrade World](https://thunderstore.io/c/valheim/p/JereKuusela/Upgrade_World/) command `vegetation_add`, or explore new areas.
+
 ## Configuration safety
 
 - Do **not** copy your whole Gale/Thunderstore `config` directory to another user.
 - Do **not** ship a personal `expand_world_data.cfg`; instruct people to change their own seven switches.
 - Do **not** copy `References/` containing third-party assemblies into a public repository.
+- **Install Weblands on the server too.** A dedicated server or host without `Weblands.dll` cannot recognise Weblands objects, and deletes Weblands trees and logs (and later veins and creatures) from the world as each area loads. Back up worlds before testing server setups.
 - For dedicated servers, coordinate mod versions and the world-generation configuration with the server host and players; this has not yet been fully verified.
 - Install only dependencies actually needed. Custom dungeon/room toggles can be documented separately when those features exist.
 
