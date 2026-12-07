@@ -241,8 +241,7 @@ namespace Weblands.Features
             GameObject donorBase = rock.m_baseModel;
 
             // 2. Attach our model and point MineRock at it.
-            GameObject visual = Visuals.AttachModel(vein, model, null);
-            visual.name = "GloamVeinVisual";
+            GameObject visual = Visuals.AttachModel(vein, model, null);   // named "weblands_visual"
             GameObject newBase = visual.transform.Find("base").gameObject;
             GameObject newAreas = visual.transform.Find("areas").gameObject;
 
@@ -323,10 +322,14 @@ namespace Weblands.Features
                 for (int i = 0; i < mats.Length; i++)
                 {
                     Material source = mats[i];
-                    Material clone = Visuals.CloneDonorMaterial(donor, shaderName);
-                    if (clone == null)
+                    Material clone;
+                    try
                     {
-                        ctx.Log.LogWarning($"[GloamOre] donor {donor.name} has no '{shaderName}' material; bundle material kept.");
+                        clone = Visuals.CloneDonorMaterial(donor, shaderName); // throws if the donor has no such shader
+                    }
+                    catch (InvalidOperationException e)
+                    {
+                        ctx.Log.LogWarning($"[GloamOre] {e.Message} Bundle material kept.");
                         return;
                     }
                     if (source != null)
