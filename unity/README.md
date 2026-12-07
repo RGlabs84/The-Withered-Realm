@@ -23,6 +23,8 @@ The ZIP contained **133 entries**, approximately **130 MB uncompressed**, with G
 
 ## Current publication status
 
+**Uploaded and verified from the owner's smaller ZIPs:** `unity/Packages/manifest.json`, `unity/Packages/packages-lock.json`, and `unity/ProjectSettings/ProjectVersion.txt` (Unity editor `6000.0.85f2`). The rest of `ProjectSettings` is being held for safe import and organisation-identifier review; its original files remain in the owner-provided ZIP.
+
 The source archive was inspected, but **its binary models, textures, prefabs and complete `.meta` GUID set are not committed here yet**. The GitHub connection used to author documentation cannot safely perform this entire binary file/Unity metadata transfer in one operation.
 
 **Do not treat this folder as a complete reconstructible Unity project until the original files have been imported and checked.** To transfer, clone the repository in GitHub Desktop and copy the extracted `unity/Assets`, `unity/Packages` and `unity/ProjectSettings` folders into the clone, retaining the exact relative file layout and every `.meta` file. Use Git LFS according to `.gitattributes`, confirm rights to original GLBs/textures and review the compiled `unity/AssetBundles` files before publishing.
