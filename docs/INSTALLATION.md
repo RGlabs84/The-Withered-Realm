@@ -79,6 +79,8 @@ Spawn data = On
 
 **Keep the base spawn file.** With `Spawn data = On`, EWD replaces the vanilla spawn lists with the merged contents of every `expand_spawns*.yaml` file. The base `expand_spawns.yaml`, which EWD writes with the vanilla spawn entries when it does not exist yet, must therefore stay in place beside `expand_spawns_weblands.yaml`. Emptying or replacing it removes the vanilla spawns from the world.
 
+**First start with `Spawn data = On`.** EWD 1.84 does not write that base file at startup. It writes it later, when the first spawn area of a world loads, and it does not reload the spawn data in that session. If `Spawn data = On` is set before the file exists, that session therefore runs with **only the Weblands spawns**. To avoid this, load a world once before setting `Spawn data = On`, check that `BepInEx/config/expand_world/expand_spawns.yaml` now exists, then set the switch and restart. If it has already happened, restart the game or server once the file exists. On a dedicated server with nobody connected, the file was not created in our test; have a player join and move around, then check for the file. This is read from the EWD 1.84 code. The missing file was seen on a test server with no players; the full sequence has not yet been verified in play.
+
 ### Confirm files are being loaded
 
 With the correct dependencies, plugin and YAML files installed:
