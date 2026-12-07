@@ -6,7 +6,7 @@ Closes #
 ## Changes made
 
 ## Testing
-- [ ] Code/project builds where applicable
+- [ ] Builds locally via `build/build.ps1` (state Valheim / BepInEx / Jötunn versions)
 - [ ] Tested in Valheim (version / steps)
 - [ ] Multiplayer/dedicated server tested if relevant
 - [ ] No changes to vanilla assets or unrelated mods
