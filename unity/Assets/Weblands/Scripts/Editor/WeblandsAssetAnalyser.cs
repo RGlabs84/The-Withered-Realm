@@ -24,17 +24,17 @@ public static class WeblandsAssetAnalyser
     [MenuItem("Weblands/Analyse Selected Asset")]
     public static void AnalyseSelected()
     {
-        GameObject raot = Selection.activeGameObject;
+        GameObject root = Selection.activeGameObject;
 
-        if (raot == null)
+        if (root == null)
         {
-            Debug.LogErrar(
+            Debug.LogError(
                 "Select a GameObject (scene object, prefab or model) first.");
             return;
         }
 
         var report = new StringBuilder();
-        report.AppendLine($"=== Weblands analysis: {raot.name} ===");
+        report.AppendLine($"=== Weblands analysis: {root.name} ===");
 
         AppendMeshReport(root, report);
         AppendTextureReport(root, report);
@@ -46,13 +46,13 @@ public static class WeblandsAssetAnalyser
     {
         var meshes = new HashSet<Mesh>();
 
-        foreach (MeshFilter mf in raot.GetComponentsInChildren<MeshFilter>(true))
+        foreach (MeshFilter mf in root.GetComponentsInChildren<MeshFilter>(true))
         {
             if (mf.sharedMesh != null) meshes.Add(mf.sharedMesh);
         }
 
         foreach (SkinnedMeshRenderer smr in
-                 raot.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                 root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
         {
             if (smr.sharedMesh != null) meshes.Add(smr.sharedMesh);
         }
@@ -87,11 +87,11 @@ public static class WeblandsAssetAnalyser
             $"  TOTAL (unique meshes: {meshes.Count})  tris: {totalTriangles:N0}   verts: {totalVertices:N0}");
     }
 
-    private static void AppendTextureReport(GameObject raot, StringBuilder report)
+    private static void AppendTextureReport(GameObject root, StringBuilder report)
     {
         var found = new Dictionary<int, TextureInfo>();
 
-        foreach (Renderer renderer in raot.GetComponentsInChildren<Renderer>(true))
+        foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true))
         {
             foreach (Material material in renderer.sharedMaterials)
             {
@@ -154,7 +154,7 @@ public static class WeblandsAssetAnalyser
         }
 
         report.AppendLine(
-            $"  TOTAL texture memory: {totalBytes / (1024f * 1024f):F2} MB acrass {found.Count} texture(s); {flagged} flagged");
+            $"  TOTAL texture memory: {totalBytes / (1024f * 1024f):F2} MB across {found.Count} texture(s); {flagged} flagged");
         report.AppendLine(
             "  Note: sizes are as currently imported in the editor. Re-run after optimising to compare.");
     }
