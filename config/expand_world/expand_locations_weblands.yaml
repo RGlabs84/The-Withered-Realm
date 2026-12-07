@@ -1,0 +1,281 @@
+- prefab: StoneTowerRuins03:Weblands
+  enabled: true
+  biome: Weblands
+  quantity: 18
+  minAltitude: 2
+  group: Weblands_Stonetowerruins
+  minDistanceFromSimilar: 200
+  randomRotation: true
+  maxTerrainDelta: 2
+  exteriorRadius: 9
+  clearArea: true
+  randomDamage: true
+  objectSwap:
+  - Spawner_Greydwarf, Spawner_Skeleton
+  - Spawner_Greydwarf_Elite, Spawner_Skeleton
+  - Spawner_Greydwarf_Shaman, Spawner_Skeleton
+  - Spawner_Location_Greydwarf, Spawner_Skeleton
+  - Spawner_Location_Elite, Spawner_Skeleton
+  - Spawner_Location_Shaman, Spawner_Skeleton
+  - Spawner_Draugr, Spawner_Skeleton
+  - Spawner_Draugr_Elite, Spawner_Skeleton
+  - Spawner_Draugr_Ranged, Spawner_Skeleton
+  - Spawner_Draugr_Noise, Spawner_Skeleton
+  - Spawner_Draugr_Ranged_Noise, Spawner_Skeleton
+  - Spawner_Draugr_respawn_30, Spawner_Skeleton
+  - Spawner_DraugrPile,
+  - Spawner_GreydwarfNest,
+  - Spawner_Blob,
+  - Spawner_BlobElite,
+  - Spawner_Wraith,
+  objects:
+  - vertical_web, 2,0,2, 90,0,0, 0.5,0.5,0.5, 0.9
+  - vertical_web, -2,0,2, 90,0,0, 0.5,0.5,0.5, 0.75
+  - horizontal_web, 0,0,3, 0,0,0, 0.5,0.5,0.5, 0.8
+  - Skull1, 3,2,snap, 0,0,0, 0.4,0.4,0.4, 0.7
+  - TreasureChest_blackforest, 0,0,snap, 0,0,0, 1,1,1, 1
+- prefab: SwampRuin2:Weblands
+  enabled: true
+  biome: Weblands
+  quantity: 10
+  minAltitude: 2
+  group: Weblands_SwampRuin
+  minDistanceFromSimilar: 256
+  randomRotation: true
+  maxTerrainDelta: 3
+  exteriorRadius: 10
+  clearArea: true
+  randomDamage: true
+  objectSwap:
+  - Spawner_Greydwarf, Spawner_Skeleton
+  - Spawner_Greydwarf_Elite, Spawner_Skeleton
+  - Spawner_Greydwarf_Shaman, Spawner_Skeleton
+  - Spawner_Location_Greydwarf, Spawner_Skeleton
+  - Spawner_Location_Elite, Spawner_Skeleton
+  - Spawner_Location_Shaman, Spawner_Skeleton
+  - Spawner_Draugr, Spawner_Skeleton
+  - Spawner_Draugr_Elite, Spawner_Skeleton
+  - Spawner_Draugr_Ranged, Spawner_Skeleton
+  - Spawner_Draugr_Noise, Spawner_Skeleton
+  - Spawner_Draugr_Ranged_Noise, Spawner_Skeleton
+  - Spawner_Draugr_respawn_30, Spawner_Skeleton
+  - Spawner_DraugrPile,
+  - Spawner_GreydwarfNest,
+  - Spawner_Blob,
+  - Spawner_BlobElite,
+  - Spawner_Wraith,
+  - BonePileSpawner_swamp,
+  objects:
+  - vertical_web, 2,0,2, 90,0,0, 0.5,0.5,0.5, 0.9
+  - vertical_web, -2,0,2, 90,0,0, 0.5,0.5,0.5, 0.75
+  - horizontal_web, 0,0,3, 0,0,0, 0.5,0.5,0.5, 0.8
+  - Skull1, 3,2,snap, 0,0,0, 0.4,0.4,0.4, 0.7
+  - TreasureChest_blackforest, 0,0,snap, 0,0,0, 1,1,1, 0.75
+- prefab: SwampHut1:Weblands
+  enabled: true
+  biome: Weblands
+  quantity: 18
+  minAltitude: 2
+  group: Weblands_Swamphut
+  minDistanceFromSimilar: 128
+  randomRotation: true
+  maxTerrainDelta: 3
+  exteriorRadius: 8
+  randomDamage: true
+  objectSwap:
+  - Spawner_Greydwarf, Spawner_Skeleton
+  - Spawner_Greydwarf_Elite, Spawner_Skeleton
+  - Spawner_Greydwarf_Shaman, Spawner_Skeleton
+  - Spawner_Location_Greydwarf, Spawner_Skeleton
+  - Spawner_Location_Elite, Spawner_Skeleton
+  - Spawner_Location_Shaman, Spawner_Skeleton
+  - Spawner_Draugr, Spawner_Skeleton
+  - Spawner_Draugr_Elite, Spawner_Skeleton
+  - Spawner_Draugr_Ranged, Spawner_Skeleton
+  - Spawner_Draugr_Noise, Spawner_Skeleton
+  - Spawner_Draugr_Ranged_Noise, Spawner_Skeleton
+  - Spawner_Draugr_respawn_30, Spawner_Skeleton
+  - Spawner_DraugrPile,
+  - Spawner_GreydwarfNest,
+  - Spawner_Blob,
+  - Spawner_BlobElite,
+  - Spawner_Wraith,
+  - BonePileSpawner_swamp,
+  objects:
+  - vertical_web, 2,0,2, 90,0,0, 0.6,0.6,0.6, 1
+  - vertical_web, -2,0,2, 90,0,0, 0.6,0.6,0.6, 0.9
+  - vertical_web, 0,2,2, 0,0,0, 0.5,0.5,0.5, 0.85
+  - horizontal_web, 0,0,2.7, 0,0,0, 0.6,0.6,0.6, 1
+  - Skull1, 3,2,snap, 0,0,0, 0.4,0.4,0.4, 0.6
+  - TreasureChest_blackforest, 0,0,3.2, 0,0,0, 1,1,1, 0.75
+- prefab: SwampHut2:Weblands
+  enabled: true
+  biome: Weblands
+  quantity: 18
+  minAltitude: 2
+  group: Weblands_Swamphut
+  minDistanceFromSimilar: 128
+  randomRotation: true
+  maxTerrainDelta: 3
+  exteriorRadius: 8
+  randomDamage: true
+  objectSwap:
+  - Spawner_Greydwarf, Spawner_Skeleton
+  - Spawner_Greydwarf_Elite, Spawner_Skeleton
+  - Spawner_Greydwarf_Shaman, Spawner_Skeleton
+  - Spawner_Location_Greydwarf, Spawner_Skeleton
+  - Spawner_Location_Elite, Spawner_Skeleton
+  - Spawner_Location_Shaman, Spawner_Skeleton
+  - Spawner_Draugr, Spawner_Skeleton
+  - Spawner_Draugr_Elite, Spawner_Skeleton
+  - Spawner_Draugr_Ranged, Spawner_Skeleton
+  - Spawner_Draugr_Noise, Spawner_Skeleton
+  - Spawner_Draugr_Ranged_Noise, Spawner_Skeleton
+  - Spawner_Draugr_respawn_30, Spawner_Skeleton
+  - Spawner_DraugrPile,
+  - Spawner_GreydwarfNest,
+  - Spawner_Blob,
+  - Spawner_BlobElite,
+  - Spawner_Wraith,
+  - BonePileSpawner_swamp,
+  objects:
+  - vertical_web, 2,0,2, 90,0,0, 0.6,0.6,0.6, 1
+  - vertical_web, -2,0,2, 90,0,0, 0.6,0.6,0.6, 0.9
+  - vertical_web, 0,2,2, 0,0,0, 0.5,0.5,0.5, 0.85
+  - horizontal_web, 0,0,2.7, 0,0,0, 0.6,0.6,0.6, 1
+  - Skull1, 3,2,snap, 0,0,0, 0.4,0.4,0.4, 0.6
+  - TreasureChest_blackforest, 0,0,3.2, 0,0,0, 1,1,1, 0.75
+- prefab: SwampHut3:Weblands
+  enabled: true
+  biome: Weblands
+  quantity: 12
+  minAltitude: 2
+  group: Weblands_Swamphut
+  minDistanceFromSimilar: 128
+  randomRotation: true
+  maxTerrainDelta: 3
+  exteriorRadius: 8
+  randomDamage: true
+  objectSwap:
+  - Spawner_Greydwarf, Spawner_Skeleton
+  - Spawner_Greydwarf_Elite, Spawner_Skeleton
+  - Spawner_Greydwarf_Shaman, Spawner_Skeleton
+  - Spawner_Location_Greydwarf, Spawner_Skeleton
+  - Spawner_Location_Elite, Spawner_Skeleton
+  - Spawner_Location_Shaman, Spawner_Skeleton
+  - Spawner_Draugr, Spawner_Skeleton
+  - Spawner_Draugr_Elite, Spawner_Skeleton
+  - Spawner_Draugr_Ranged, Spawner_Skeleton
+  - Spawner_Draugr_Noise, Spawner_Skeleton
+  - Spawner_Draugr_Ranged_Noise, Spawner_Skeleton
+  - Spawner_Draugr_respawn_30, Spawner_Skeleton
+  - Spawner_DraugrPile,
+  - Spawner_GreydwarfNest,
+  - Spawner_Blob,
+  - Spawner_BlobElite,
+  - Spawner_Wraith,
+  - BonePileSpawner_swamp,
+  objects:
+  - vertical_web, 2,0,2, 90,0,0, 0.6,0.6,0.6, 1
+  - vertical_web, -2,0,2, 90,0,0, 0.6,0.6,0.6, 0.9
+  - vertical_web, 0,2,2, 0,0,0, 0.5,0.5,0.5, 0.85
+  - horizontal_web, 0,0,2.7, 0,0,0, 0.6,0.6,0.6, 1
+  - Skull1, 3,2,snap, 0,0,0, 0.4,0.4,0.4, 0.6
+  - TreasureChest_blackforest, 0,0,3.2, 0,0,0, 1,1,1, 0.75
+- prefab: StoneCircle:Weblands
+  enabled: true
+  biome: Weblands
+  quantity: 6
+  minAltitude: 2
+  minDistanceFromSimilar: 200
+  randomRotation: true
+  maxTerrainDelta: 3
+  exteriorRadius: 16
+  clearArea: true
+  objectSwap:
+  - Spawner_Greydwarf, Spawner_Skeleton
+  - Spawner_Greydwarf_Elite, Spawner_Skeleton
+  - Spawner_Greydwarf_Shaman, Spawner_Skeleton
+  - Spawner_Location_Greydwarf, Spawner_Skeleton
+  - Spawner_Location_Elite, Spawner_Skeleton
+  - Spawner_Location_Shaman, Spawner_Skeleton
+  - Spawner_Draugr, Spawner_Skeleton
+  - Spawner_Draugr_Elite, Spawner_Skeleton
+  - Spawner_Draugr_Ranged, Spawner_Skeleton
+  - Spawner_Draugr_Noise, Spawner_Skeleton
+  - Spawner_Draugr_Ranged_Noise, Spawner_Skeleton
+  - Spawner_Draugr_respawn_30, Spawner_Skeleton
+  - Spawner_DraugrPile,
+  - Spawner_GreydwarfNest,
+  - Spawner_Blob,
+  - Spawner_BlobElite,
+  - Spawner_Wraith,
+  objects:
+  - vertical_web, 3,2,1.5, 45,0,0, 0.45,0.45,0.45, 0.5
+  - Skull1, 2,0,snap, 0,0,0, 0.4,0.4,0.4, 0.7
+- prefab: Dolmen01:Weblands
+  enabled: true
+  biome: Weblands
+  quantity: 8
+  minAltitude: 2
+  randomRotation: true
+  maxTerrainDelta: 2
+  exteriorRadius: 8
+  randomDamage: true
+  objectSwap:
+  - Spawner_Greydwarf, Spawner_Skeleton
+  - Spawner_Greydwarf_Elite, Spawner_Skeleton
+  - Spawner_Greydwarf_Shaman, Spawner_Skeleton
+  - Spawner_Location_Greydwarf, Spawner_Skeleton
+  - Spawner_Location_Elite, Spawner_Skeleton
+  - Spawner_Location_Shaman, Spawner_Skeleton
+  - Spawner_Draugr, Spawner_Skeleton
+  - Spawner_Draugr_Elite, Spawner_Skeleton
+  - Spawner_Draugr_Ranged, Spawner_Skeleton
+  - Spawner_Draugr_Noise, Spawner_Skeleton
+  - Spawner_Draugr_Ranged_Noise, Spawner_Skeleton
+  - Spawner_Draugr_respawn_30, Spawner_Skeleton
+  - Spawner_DraugrPile,
+  - Spawner_GreydwarfNest,
+  - Spawner_Blob,
+  - Spawner_BlobElite,
+  - Spawner_Wraith,
+  - Spawner_Skeleton_Meadows_night_noarcher, Spawner_Skeleton
+  objects:
+  - vertical_web, 1,0,1.4, 90,0,0, 0.5,0.5,0.5, 1
+  - horizontal_web, 0,0,2, 0,0,0, 0.35,0.35,0.35, 0.8
+  - Skull1, 2,2,snap, 0,0,0, 0.4,0.4,0.4, 0.7
+  - TreasureChest_blackforest, 0,-1,snap, 0,0,0, 1,1,1, 0.5
+- prefab: Dolmen02:Weblands
+  enabled: true
+  biome: Weblands
+  quantity: 8
+  minAltitude: 2
+  randomRotation: true
+  maxTerrainDelta: 2
+  exteriorRadius: 8
+  randomDamage: true
+  objectSwap:
+  - Spawner_Greydwarf, Spawner_Skeleton
+  - Spawner_Greydwarf_Elite, Spawner_Skeleton
+  - Spawner_Greydwarf_Shaman, Spawner_Skeleton
+  - Spawner_Location_Greydwarf, Spawner_Skeleton
+  - Spawner_Location_Elite, Spawner_Skeleton
+  - Spawner_Location_Shaman, Spawner_Skeleton
+  - Spawner_Draugr, Spawner_Skeleton
+  - Spawner_Draugr_Elite, Spawner_Skeleton
+  - Spawner_Draugr_Ranged, Spawner_Skeleton
+  - Spawner_Draugr_Noise, Spawner_Skeleton
+  - Spawner_Draugr_Ranged_Noise, Spawner_Skeleton
+  - Spawner_Draugr_respawn_30, Spawner_Skeleton
+  - Spawner_DraugrPile,
+  - Spawner_GreydwarfNest,
+  - Spawner_Blob,
+  - Spawner_BlobElite,
+  - Spawner_Wraith,
+  - Spawner_Skeleton_Meadows_night_noarcher, Spawner_Skeleton
+  objects:
+  - vertical_web, 1,0,1.4, 90,0,0, 0.5,0.5,0.5, 1
+  - horizontal_web, 0,0,2, 0,0,0, 0.35,0.35,0.35, 0.8
+  - Skull1, 2,2,snap, 0,0,0, 0.4,0.4,0.4, 0.7
+  - TreasureChest_blackforest, 0,-1,snap, 0,0,0, 1,1,1, 0.5
