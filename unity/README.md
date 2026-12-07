@@ -31,6 +31,17 @@ The source archive was inspected, but **its binary models, textures, prefabs and
 
 The project-authoring assets contain Duskwood objects only; **Root Troll work is intentionally excluded** pending playable integration and a clean asset-rights audit.
 
+## AssetBundles.zip review (7 December 2026)
+
+The separately uploaded `AssetBundles.zip` contains four files. Its two plaintext manifest files are now committed under [`unity/AssetBundles/`](AssetBundles/). Both binary files remain local and **have not been uploaded**:
+
+| Binary | Size | SHA-256 |
+|---|---:|---|
+| `AssetBundles/AssetBundles` | 1,574 bytes | `b8c8d0db8b4b10c2752359903ef988579b3cce3b5e4169633df23e6cd2761cd0` |
+| `AssetBundles/weblands_assets` | 11,277,890 bytes | `1a49125f9c794fabb90cd39aeda0e4024ab30cfab2b780296decfb365419717a` |
+
+The `weblands_assets.manifest` lists five project Duskwood prefabs and one Duskwood inventory icon, with no other asset-bundle dependencies. A static name scan found no Root Troll references; this is **not** conclusive proof of asset ownership. Before publication, verify the bundle was built exclusively from the project's original Unity assets. Transfer the approved `weblands_assets` binary via GitHub Desktop (or rebuild it locally from the reviewed source), rather than converting it into a text file.
+
 ## Building the asset bundle
 
 Unity menu: `Weblands > Build AssetBundles`. Output directory `AssetBundles/` at the project root; the editor script targets Windows 64-bit and chunk-based compression. Built bundles should be checked against published project-authored assets and should not include ripped game files. The C# project embeds `weblands_assets` as a build resource.
