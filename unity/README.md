@@ -23,6 +23,8 @@ The ZIP contained **133 entries**, approximately **130 MB uncompressed**, with G
 
 ## Current publication status
 
+**Textures.zip completed (7 Dec 2026):** 12 `Textures/Optimised/*.png.meta` files plus `Textures/Optimised.meta` committed and SHA-verified. The 12 original PNGs (26,816,146 bytes total) still require binary transfer. See [the texture inventory](Assets/Weblands/Textures/README.md). **All three remaining asset folders have now been inspected; the outstanding Unity asset files are PNGs, GLBs and the compiled bundle that require GitHub Desktop or another byte-preserving binary upload mechanism.**
+
 **Icons.zip review (7 Dec 2026):** contains `unity/Assets/Weblands/Icons/DuskWoodIcon.png` (1,248,901 bytes, PNG 1254×1254, SHA-256 `3fb579e25b46fcd717277800326409104635e8d21f705fc32c537d3354bd0185`) and its `.meta` file. The `.meta` file was committed and its Git blob hash verified. **The PNG binary itself remains to be uploaded**, preferably using GitHub Desktop, to the same relative path as its `.meta` file. The Unity importer marks it as a Sprite and assigns it to `weblands_assets`. Keep the original PNG dimensions and bytes; Unity's import settings control final texture resizing.
 
 **Latest asset import (7 Dec 2026):** all six `unity/Assets/Weblands/Materials/*.mat` and their matching `.meta` files are committed and verified against `Materials.zip`; `Animations.zip` and `AssetBundles(1).zip` contained only empty subfolders (their `.meta` files were previously committed). The Icons, Models, and Textures payloads remain outstanding; those are required to resolve the full Unity material/prefab references.
