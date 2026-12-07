@@ -24,21 +24,6 @@ Include the source model, game-ready export, UV/textures, licensing details and 
 
 Target Jötunn, BepInEx and Expand World versions compatible with the project. Keep prefab IDs stable, game prefab registration deterministic, effects appropriate, and multiplayer/dedicated server behaviour in mind. Avoid adding unnecessary mandatory dependencies.
 
-### Building
-
-`Weblands.csproj` references `assembly_valheim`, `UnityEngine`, `BepInEx` and `Jotunn`. None of those may be redistributed, so they are not in this repository and **CI cannot compile the plugin**. Build against your own install instead:
-
-```powershell
-pwsh build/build.ps1                       # default Steam path, Release
-pwsh build/build.ps1 -ValheimPath "D:\Games\Valheim"
-```
-
-The script copies the references into `src/Weblands/References/` (git-ignored) and runs msbuild. State the result in your pull request, naming the versions you built against, because no reviewer can reproduce it automatically.
-
-### Automated checks
-
-Every pull request runs `.github/scripts/check_repo.py`, which verifies that no compiled binaries or game references are committed, that large model files are routed to Git LFS, that every Unity asset keeps its `.meta` file, that the seven Expand World Data YAML files parse and keep their `_weblands` suffix, and that the plugin version is well formed. Run it locally with `python .github/scripts/check_repo.py`.
-
 ## Acceptance and testing
 
 The project owner reviews balance, lore, creature design and breaking changes. A playable implementation requires in-game verification, not just a successful Unity import. Flag any untested behaviour in the PR.

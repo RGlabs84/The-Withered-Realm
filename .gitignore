@@ -35,6 +35,3 @@ RootTroll_AnimValidation_DevOnly.blend
 *.pfx
 *.pem
 *.key
-
-# Local build references copied from a contributor's own game install
-src/Weblands/References/
