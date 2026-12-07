@@ -37,7 +37,7 @@ namespace Weblands.Features
      *   └── areas                        empty Transform
      *       ├── area_0                   MeshFilter + MeshRenderer + MeshCollider (or Box/Sphere collider), one chunk of the vein
      *       ├── area_1                   same
-     *       └── area_<n>                 same; 6 chunks, area_0..area_5 (the owner's choice), together covering the base model's shape
+     *       └── area_<n>                 same; 6 chunks, area_0..area_5 (our proposal; another count works too), together covering the base model's shape
      *
      * Rules:
      *  - Each area's Collider and MeshRenderer must be on the SAME GameObject (MineRock reads GetComponents<MeshRenderer>() from
@@ -246,6 +246,8 @@ namespace Weblands.Features
             LODGroup[] donorLods = vein.GetComponentsInChildren<LODGroup>(true);
             GameObject donorAreaRoot = rock.m_areaRoot;
             GameObject donorBase = rock.m_baseModel;
+            // Count BEFORE step 3: a destroyed collider compares equal to null.
+            int donorAreaCount = CountDonorAreas(donorColliders, donorAreaRoot);
             ctx.Log.LogInfo($"[{Name}] {WeblandsIds.GloamOreVein}: replacing donor base '{PathOf(donorBase, vein)}', area root '{PathOf(donorAreaRoot, vein)}', "
                 + $"{donorColliders.Length} donor colliders [{string.Join(", ", Array.ConvertAll(donorColliders, c => PathOf(c.gameObject, vein)))}], "
                 + $"{donorLods.Length} LODGroups disabled.");
@@ -284,7 +286,7 @@ namespace Weblands.Features
                 UnityEngine.Object.DestroyImmediate(donorBase);
 
             int areaCount = newAreas.GetComponentsInChildren<Collider>(true).Length;
-            ScaleToAreaCount(ctx, rock, CountDonorAreas(donorColliders, donorAreaRoot, vein), areaCount);
+            ScaleToAreaCount(ctx, rock, donorAreaCount, areaCount);
             ctx.Log.LogInfo($"[{Name}] {WeblandsIds.GloamOreVein}: bundle vein attached, {areaCount} hit areas, area layer {LayerMask.LayerToName(areaLayer)}, "
                 + $"health {rock.m_health} per area, drops {Describe(rock.m_dropItems)}.");
             Visuals.Dump(WeblandsIds.GloamOreVein, vein, ctx.Log);
@@ -335,7 +337,7 @@ namespace Weblands.Features
 
         // The donor's hit areas: its colliders under m_areaRoot, or under the root when m_areaRoot is null
         // (MineRock_Iron in 1.0.32: null, 24 sphere colliders "stone".."stone (23)").
-        private static int CountDonorAreas(Collider[] donorColliders, GameObject donorAreaRoot, GameObject vein)
+        private static int CountDonorAreas(Collider[] donorColliders, GameObject donorAreaRoot)
         {
             int n = 0;
             foreach (Collider c in donorColliders)
@@ -347,9 +349,16 @@ namespace Weblands.Features
         // vein has a few big chunks. To keep one vein worth the same as the donor vein (about 12 ore and 24 stone, and the
         // same total mining effort: 24 x 40 = 960 HP), health and drop rolls per area are multiplied by donor areas / our areas.
         // PROVISIONAL (see docs/PROGRESSION.md: iron-equivalent). Runs on every peer (no headless skip): the values must match.
+        // A count that does not divide 24 drifts slightly after rounding (5 chunks: 37.5 rolls per vein instead of 36).
         private void ScaleToAreaCount(RegistryContext ctx, MineRock rock, int donorAreas, int ourAreas)
         {
-            if (donorAreas <= 0 || ourAreas <= 0 || donorAreas == ourAreas) return;
+            if (donorAreas <= 0 || ourAreas <= 0)
+            {
+                ctx.Log.LogWarning($"[{Name}] {WeblandsIds.GloamOreVein}: cannot scale health and drops ({donorAreas} donor areas, {ourAreas} ours); "
+                    + "each chunk keeps the donor's per-area values.");
+                return;
+            }
+            if (donorAreas == ourAreas) return;
             float factor = (float)donorAreas / ourAreas;
             rock.m_health *= factor;
             DropTable table = rock.m_dropItems.Clone();     // new table; the list is not changed, only the roll counts
