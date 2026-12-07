@@ -7,12 +7,12 @@ using Weblands.Core;
 namespace Weblands.Features
 {
     /// <summary>
-    /// Bundle asset paths for Gloam Ore. ONE place, so G1 can align them with the Unity project.
+    /// Bundle asset paths for Gloam Ore, kept in one place so they can be aligned with the Unity project.
     /// Paths are lower-case, as AssetBundle.GetAllAssetNames() reports them.
     /// </summary>
     internal static class GloamOreAssets
     {
-        // TODO(G1): align with the prefab/icon paths that the bundle build actually produces.
+        // TODO: align with the prefab and icon paths the bundle build produces.
         internal const string OrePrefab = "assets/weblands/prefabs/gloamore_weblands.prefab";
         internal const string IngotPrefab = "assets/weblands/prefabs/gloamsteelingot_weblands.prefab";
         internal const string VeinPrefab = "assets/weblands/prefabs/gloamorevein_weblands.prefab";
@@ -21,13 +21,13 @@ namespace Weblands.Features
 
         // Optional donor shader per model. null = keep the bundle's own material.
         // When set, Visuals.CloneDonorMaterial(donor, shader) is used and the bundle's _MainTex/_BumpMap are copied onto it.
-        // TODO(dump): rock shader of MineRock_Iron (the plan expects a StaticRock-type shader with _AddSnow); item shader of IronScrap/Iron.
+        // Verify at runtime: the donors' shader names are logged at startup ("donor shaders" lines); set these from that log if wanted.
         internal const string VeinDonorShader = null;
         internal const string ItemDonorShader = null;
     }
 
     /*
-     * BUNDLE PREFAB LAYOUT for GloamOreVein_Weblands (what G4 models and G1 builds into the bundle)
+     * BUNDLE PREFAB LAYOUT for GloamOreVein_Weblands (what the model and the bundle prefab must provide)
      * ---------------------------------------------------------------------------------------------
      * MineRock (single-piece rock, donor MineRock_Iron) shows m_baseModel while the rock is whole. When the FIRST area breaks
      * it hides m_baseModel and enables the MeshRenderers that sit ON each remaining area collider's GameObject. Each area has
@@ -65,10 +65,11 @@ namespace Weblands.Features
         private const string OreDesc = "$item_gloamore_weblands_desc";
         private const string IngotName = "$item_gloamsteel_weblands";
         private const string IngotDesc = "$item_gloamsteel_weblands_desc";
+        // "$piece_" like the vanilla ore deposits' $piece_deposit_* tokens (MineRock hover names), so it stays consistent.
         private const string VeinName = "$piece_gloamorevein_weblands";
 
         // Donor drop entries that become Gloam Ore. Everything else (Stone) is kept as the donor has it.
-        // TODO(dump): confirm MineRock_Iron's drop table (plan: IronOre + Stone, measured on 1.0.32).
+        // Verify at runtime: the resulting drop table is logged at startup.
         private static readonly string[] DonorOreDrops = { "IronOre", "IronScrap" };
 
         // Used only if the donor table has no iron entry to replace. PROVISIONAL (see docs/DESIGN_BIBLE.md, iron-equivalent).
@@ -79,12 +80,32 @@ namespace Weblands.Features
 
         public void RegisterIdentity(RegistryContext ctx)
         {
-            // Items. Donors are iron-tier, so stack size, weight and "not teleportable" start iron-equivalent.
-            // TODO(dump): IronScrap stack 30 / weight 10, Iron stack 30 / weight 12, both not teleportable (sf_data.json, 1.0.15).
-            GameObject ore = ctx.CloneItem(WeblandsIds.GloamOre, OreDonor, OreName, OreDesc);
-            ctx.CloneItem(WeblandsIds.GloamsteelIngot, IngotDonor, IngotName, IngotDesc);
+            // Order matters: the vein is the risky step (donor lookup, MineRock), so it comes LAST. If it fails, the
+            // items are still complete: named, translated and smeltable.
 
-            // Vein.
+            // 1. Items. Donors are iron-tier, so stack size, weight and "not teleportable" start iron-equivalent.
+            //    Verify at runtime: the values are logged at startup.
+            GameObject ore = ctx.CloneItem(WeblandsIds.GloamOre, OreDonor, OreName, OreDesc);
+            GameObject ingot = ctx.CloneItem(WeblandsIds.GloamsteelIngot, IngotDonor, IngotName, IngotDesc);
+            LogItem(ctx, ore);
+            LogItem(ctx, ingot);
+
+            // 2. Smelter.
+            ctx.AddSmelterConversion("smelter", WeblandsIds.GloamOre, WeblandsIds.GloamsteelIngot);
+
+            // 3. English strings.
+            ctx.AddTranslations("English", new Dictionary<string, string>
+            {
+                { "item_gloamore_weblands", "Gloam Ore" },
+                // PROVISIONAL lore text
+                { "item_gloamore_weblands_desc", "Charcoal-black ore shot through with veins of dusk purple. It is cold in the hand, as if it still remembers the dark it was cut from." },
+                { "item_gloamsteel_weblands", "Gloamsteel Ingot" },
+                // PROVISIONAL lore text
+                { "item_gloamsteel_weblands_desc", "Gloam ore smelted down to a dark, dense metal, as strong as good iron. However long it is worked, a faint purple sheen stays in the steel." },
+                { "piece_gloamorevein_weblands", "Gloam Ore Vein" },
+            });
+
+            // 4. Vein (last).
             GameObject vein = ctx.ClonePrefab(WeblandsIds.GloamOreVein, VeinDonor);
             MineRock rock = vein.GetComponent<MineRock>();
             if (rock == null)
@@ -92,25 +113,35 @@ namespace Weblands.Features
 
             rock.m_name = VeinName;
             // PROVISIONAL: keep the donor's m_minToolTier (1 = Bronze pickaxe; Antler 0 / Bronze 1 / Iron 2). Question for the author on #2.
-            // Health and damage modifiers are the donor's too (TODO(dump): plan measured health 40 on 1.0.32).
+            // Health and damage modifiers are the donor's too. Verify at runtime: tier, health and drops are logged below.
             rock.m_dropItems = BuildDropTable(ctx, rock.m_dropItems, ore);
             ctx.Log.LogInfo($"[{Name}] {WeblandsIds.GloamOreVein}: minToolTier {rock.m_minToolTier}, health {rock.m_health}, drops {Describe(rock.m_dropItems)}");
+        }
 
-            ctx.AddSmelterConversion("smelter", WeblandsIds.GloamOre, WeblandsIds.GloamsteelIngot);
+        // For GloamOreAssets.*DonorShader: which shaders the donor's renderers use.
+        private void LogDonorShaders(RegistryContext ctx, string donorName)
+        {
+            GameObject donor = ctx.Get(donorName);
+            if (donor == null) return;
+            var names = new List<string>();
+            foreach (Renderer r in donor.GetComponentsInChildren<Renderer>(true))
+                foreach (Material m in r.sharedMaterials)
+                    if (m != null && m.shader != null && !names.Contains(m.shader.name)) names.Add(m.shader.name);
+            ctx.Log.LogInfo($"[{Name}] donor shaders of {donorName}: {(names.Count == 0 ? "(none)" : string.Join(", ", names.ToArray()))}");
+        }
 
-            ctx.AddTranslations("English", new Dictionary<string, string>
-            {
-                { "item_gloamore_weblands", "Gloam Ore" },
-                { "item_gloamore_weblands_desc", "Charcoal-black ore shot through with veins of dusk purple. It is cold in the hand, as if it still remembers the dark it was cut from." },
-                { "item_gloamsteel_weblands", "Gloamsteel Ingot" },
-                { "item_gloamsteel_weblands_desc", "Gloam ore smelted down to a dark, dense metal, as strong as good iron. However long it is worked, a faint purple sheen stays in the steel." },
-                { "piece_gloamorevein_weblands", "Gloam Ore Vein" },
-            });
+        private void LogItem(RegistryContext ctx, GameObject item)
+        {
+            ItemDrop.ItemData.SharedData shared = item.GetComponent<ItemDrop>().m_itemData.m_shared;
+            ctx.Log.LogInfo($"[{Name}] {item.name}: stack {shared.m_maxStackSize}, weight {shared.m_weight}, teleportable {shared.m_teleportable}");
         }
 
         public void ApplyVisuals(RegistryContext ctx)
         {
             // Each part is independent: a missing asset leaves that prefab with the donor look.
+            LogDonorShaders(ctx, VeinDonor);
+            LogDonorShaders(ctx, OreDonor);
+            LogDonorShaders(ctx, IngotDonor);
             ApplyItemVisual(ctx, WeblandsIds.GloamOre, OreDonor, GloamOreAssets.OrePrefab, GloamOreAssets.OreIcon);
             ApplyItemVisual(ctx, WeblandsIds.GloamsteelIngot, IngotDonor, GloamOreAssets.IngotPrefab, GloamOreAssets.IngotIcon);
             ApplyVeinVisual(ctx);
@@ -237,8 +268,12 @@ namespace Weblands.Features
             int baseLayer = rock.m_baseModel != null ? rock.m_baseModel.layer : areaLayer;
             Collider[] donorColliders = vein.GetComponentsInChildren<Collider>(true);
             Renderer[] donorRenderers = vein.GetComponentsInChildren<Renderer>(true);
+            LODGroup[] donorLods = vein.GetComponentsInChildren<LODGroup>(true);
             GameObject donorAreaRoot = rock.m_areaRoot;
             GameObject donorBase = rock.m_baseModel;
+            ctx.Log.LogInfo($"[{Name}] {WeblandsIds.GloamOreVein}: replacing donor base '{PathOf(donorBase, vein)}', area root '{PathOf(donorAreaRoot, vein)}', "
+                + $"{donorColliders.Length} donor colliders [{string.Join(", ", Array.ConvertAll(donorColliders, c => PathOf(c.gameObject, vein)))}], "
+                + $"{donorLods.Length} LODGroups disabled.");
 
             // 2. Attach our model and point MineRock at it.
             GameObject visual = Visuals.AttachModel(vein, model, null);   // named "weblands_visual"
@@ -263,6 +298,9 @@ namespace Weblands.Features
             //    otherwise they would block hits outside m_areaRoot ("Invalid hit area") or, with a null areaRoot, count as areas.
             foreach (Renderer r in donorRenderers)
                 if (r != null) r.enabled = false;
+            // Donor LODGroups would keep pointing at destroyed renderers.
+            foreach (LODGroup lod in donorLods)
+                if (lod != null) lod.enabled = false;
             foreach (Collider c in donorColliders)
                 if (c != null) UnityEngine.Object.DestroyImmediate(c);
             if (donorAreaRoot != null && donorAreaRoot != vein)
@@ -275,6 +313,16 @@ namespace Weblands.Features
             int areaCount = newAreas.GetComponentsInChildren<Collider>(true).Length;
             ctx.Log.LogInfo($"[{Name}] {WeblandsIds.GloamOreVein}: bundle vein attached, {areaCount} hit areas, area layer {LayerMask.LayerToName(areaLayer)}.");
             Visuals.Dump(WeblandsIds.GloamOreVein, vein, ctx.Log);
+        }
+
+        private static string PathOf(GameObject go, GameObject root)
+        {
+            if (go == null) return "(none)";
+            if (go == root) return "(root)";
+            string path = go.name;
+            for (Transform t = go.transform.parent; t != null && t != root.transform; t = t.parent)
+                path = t.name + "/" + path;
+            return path;
         }
 
         private static string ValidateVeinLayout(Transform srcBase, Transform srcAreas)
