@@ -3,7 +3,7 @@ using System.Linq;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.Prafiling;
+using UnityEngine.Profiling;
 
 // Place in an "Editor" folder, e.g. Assets/Weblands/Editor/
 // Read-only: changes nothing, only logs a report.
