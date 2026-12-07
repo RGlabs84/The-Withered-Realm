@@ -125,7 +125,7 @@ namespace Weblands
             catch (Exception exception)
             {
                 logger.LogError(
-                    $"Duskwood visual setup failed; the item stays registered with the Wood look: {exception}");
+                    $"Duskwood visual setup failed; the item stays registered: {exception}");
             }
         }
 

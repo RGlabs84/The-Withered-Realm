@@ -31,7 +31,10 @@ namespace Weblands
 
             PrefabManager.OnVanillaPrefabsAvailable += RegisterItems;
 
-            Logger.LogInfo("Weblands loaded successfully.");
+            if (WeblandsAssets != null)
+                Logger.LogInfo("Weblands loaded successfully.");
+            else
+                Logger.LogWarning("Weblands loaded without its asset bundle; Duskwood keeps the vanilla looks.");
         }
 
         private void RegisterItems()

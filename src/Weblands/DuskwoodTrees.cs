@@ -247,6 +247,11 @@ namespace Weblands
                 axis = prefab.transform.InverseTransformDirection(native.transform.TransformDirection(localAxis)).normalized;
                 center = prefab.transform.InverseTransformPoint(native.transform.TransformPoint(native.center));
             }
+            // Check the model before changing the clone, so a rejected model leaves the full donor look and collision.
+            if (log && !model.GetComponent<CapsuleCollider>()) throw new InvalidOperationException(model.name + " missing authored capsule.");
+            bool usable = false;
+            foreach (Collider c in model.GetComponentsInChildren<Collider>(true)) if (c.enabled && !c.isTrigger) { usable = true; break; }
+            if (!usable) throw new InvalidOperationException(model.name + " missing usable collider.");
             foreach (LODGroup lod in prefab.GetComponentsInChildren<LODGroup>(true)) lod.enabled = false;
             foreach (Renderer r in prefab.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
             foreach (Collider c in oldColliders) if (!c.isTrigger) c.enabled = false;
