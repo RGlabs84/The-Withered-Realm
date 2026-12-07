@@ -100,6 +100,7 @@ If a biome does not show, check **`World data`** and **`Biome data`** first, the
 - Do **not** ship a personal `expand_world_data.cfg`; instruct people to change their own seven switches.
 - Do **not** copy `References/` containing third-party assemblies into a public repository.
 - **Install Weblands on the server too.** A dedicated server or host without `Weblands.dll` cannot recognise Weblands objects, and deletes Weblands trees and logs (and later veins and creatures) from the world as each area loads. Back up worlds before testing server setups.
+- **Back up your worlds before every Valheim update.** Weblands declares Jötunn as a required dependency, so if Jötunn has not yet been updated for a new game version, BepInEx will not load Weblands at all. A world then loads with no Weblands prefabs, and the game deletes every saved Weblands object as each area loads, exactly as it does when `Weblands.dll` is missing. Nothing in the mod can prevent this, because the mod is not running. Wait until BepInEx, Jötunn and Expand World Data have all been updated before loading a Weblands world on a new game version, and keep a copy of the world folder until you have confirmed it loads correctly.
 - For dedicated servers, coordinate mod versions and the world-generation configuration with the server host and players; this has not yet been fully verified.
 - Install only dependencies actually needed. Custom dungeon/room toggles can be documented separately when those features exist.
 
