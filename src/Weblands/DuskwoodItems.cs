@@ -19,19 +19,23 @@ namespace Weblands
             AssetBundle bundle,
             ManualLogSource logger)
         {
+            // Identity first, looks second: the item is cloned and registered
+            // even when the model or icon is missing (it then keeps the vanilla
+            // Wood look), because a server deletes saved objects whose prefab
+            // is not registered.
+            GameObject model = null;
             try
             {
-                GameObject model = bundle.LoadAsset<GameObject>(
+                model = bundle?.LoadAsset<GameObject>(
                     "assets/weblands/prefabs/duskwood01_weblands.prefab");
 
-                Sprite icon = bundle.LoadAsset<Sprite>(
+                Sprite icon = bundle?.LoadAsset<Sprite>(
                     "assets/weblands/icons/duskwoodicon.png");
 
                 if (model == null || icon == null)
                 {
                     logger.LogError(
                         "Duskwood model or icon could not be loaded.");
-                    return;
                 }
 
                 ItemConfig config = new ItemConfig
@@ -40,7 +44,7 @@ namespace Weblands
                     Description =
                         "Dark, twisted timber harvested from " +
                         "the ancient trees of the Weblands.",
-                    Icons = new Sprite[] { icon }
+                    Icons = icon != null ? new Sprite[] { icon } : null
                 };
 
                 CustomItem item = new CustomItem(
@@ -55,6 +59,40 @@ namespace Weblands
                         "Are vanilla prefabs available yet?");
                     return;
                 }
+
+                ItemDrop itemDrop = prefab.GetComponent<ItemDrop>();
+
+                if (itemDrop == null)
+                {
+                    logger.LogError("Cloned prefab has no ItemDrop.");
+                    return;
+                }
+
+                ItemDrop.ItemData.SharedData shared =
+                    itemDrop.m_itemData.m_shared;
+
+                shared.m_itemType = ItemDrop.ItemData.ItemType.Material;
+                shared.m_maxStackSize = 50;
+                shared.m_weight = 2f;
+                shared.m_teleportable = true;
+                if (icon != null) shared.m_icons = new Sprite[] { icon };
+
+                Prefab = prefab;
+                ItemManager.Instance.AddItem(item);
+
+                logger.LogInfo(
+                    "Duskwood resource registered successfully.");
+            }
+            catch (Exception exception)
+            {
+                logger.LogError(
+                    $"Duskwood registration failed: {exception}");
+            }
+
+            if (Prefab == null || model == null) return;
+            try
+            {
+                GameObject prefab = Prefab;
 
                 // Diagnostic: shows the real vanilla Wood layout,
                 // including where any collider lives.
@@ -83,34 +121,11 @@ namespace Weblands
                 // Use the authored Unity box on the physics root, preserving
                 // vanilla trigger colliders and the original Rigidbody.
                 ConfigureCollider(prefab, visual, logger);
-
-                ItemDrop itemDrop = prefab.GetComponent<ItemDrop>();
-
-                if (itemDrop == null)
-                {
-                    logger.LogError("Cloned prefab has no ItemDrop.");
-                    return;
-                }
-
-                ItemDrop.ItemData.SharedData shared =
-                    itemDrop.m_itemData.m_shared;
-
-                shared.m_itemType = ItemDrop.ItemData.ItemType.Material;
-                shared.m_maxStackSize = 50;
-                shared.m_weight = 2f;
-                shared.m_teleportable = true;
-                shared.m_icons = new Sprite[] { icon };
-
-                Prefab = prefab;
-                ItemManager.Instance.AddItem(item);
-
-                logger.LogInfo(
-                    "Duskwood resource registered successfully.");
             }
             catch (Exception exception)
             {
                 logger.LogError(
-                    $"Duskwood registration failed: {exception}");
+                    $"Duskwood visual setup failed; the item stays registered with the Wood look: {exception}");
             }
         }
 

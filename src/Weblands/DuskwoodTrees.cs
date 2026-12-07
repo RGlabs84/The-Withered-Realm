@@ -26,12 +26,17 @@ namespace Weblands
 
         // Call after DuskwoodItems.Register, from the same
         // PrefabManager.OnVanillaPrefabsAvailable handler.
+        // Identity first, looks second: the four prefabs are cloned, wired together and registered
+        // before any model swap. A server permanently deletes saved objects whose prefab is not
+        // registered, so a missing model or a visual error must leave a Birch-looking Duskwood
+        // prefab, never a missing one. Each visual step has its own try/catch.
         internal static void Register(AssetBundle bundle, ManualLogSource logger)
         {
+            GameObject source, longSource, shortSource, stumpSource, shortLog, longLog, stump, tree;
             try
             {
                 var pm = PrefabManager.Instance;
-                GameObject source = pm.GetPrefab("Birch1");
+                source = pm.GetPrefab("Birch1");
                 GameObject wood = pm.GetPrefab("Wood");
 
                 // Use the prefab handed over by DuskwoodItems rather than
@@ -46,11 +51,11 @@ namespace Weblands
                         "DuskwoodItems.Register must run first.");
 
                 TreeBase original = Require<TreeBase>(source);
-                GameObject longSource = original.m_logPrefab;
-                GameObject stumpSource = original.m_stubPrefab;
+                longSource = original.m_logPrefab;
+                stumpSource = original.m_stubPrefab;
                 if (!longSource || !stumpSource)
                     throw new InvalidOperationException("Birch log or stump reference missing.");
-                GameObject shortSource = Require<TreeLog>(longSource).m_subLogPrefab;
+                shortSource = Require<TreeLog>(longSource).m_subLogPrefab;
                 if (!shortSource) throw new InvalidOperationException("Birch short log reference missing.");
                 logger.LogInfo("Duskwood templates: " + source.name + ", " + longSource.name + ", " + shortSource.name + ", " + stumpSource.name);
                 logger.LogInfo("Vanilla Birch1 m_minToolTier=" + original.m_minToolTier + ", Duskwood BronzeTier=" + BronzeTier);
@@ -61,24 +66,55 @@ namespace Weblands
                 Dump("template short log", shortSource, logger);
                 Dump("template stump", stumpSource, logger);
 
-                float ignoredLength;
+                // Identity: clone and register each prefab at once, so a later failure cannot drop it.
+                shortLog = CloneAndRegister(pm, shortSource, "LogDuskwoodShort_Weblands", logger);
+                longLog = CloneAndRegister(pm, longSource, "LogDuskwood_Weblands", logger);
+                stump = CloneAndRegister(pm, stumpSource, "StumpDuskwood_Weblands", logger);
+                tree = CloneAndRegister(pm, source, "TreeDuskwood_Weblands", logger);
 
-                GameObject shortLog = Clone(pm, shortSource, "LogDuskwoodShort_Weblands");
-                ReplaceVisual(shortLog, Load(bundle, "duskwoodshortlog"), true, logger, out ignoredLength);
+                // Gameplay data and the links between the prefabs (tree -> long log -> short log, stump, drops).
                 TreeLog shortData = Require<TreeLog>(shortLog);
                 shortData.m_health = 30f;
                 shortData.m_minToolTier = BronzeTier;
                 shortData.m_subLogPrefab = null;
                 shortData.m_dropWhenDestroyed = Drops(wood, duskwood, 5, 4);
 
-                GameObject longLog = Clone(pm, longSource, "LogDuskwood_Weblands");
-                float longLength;
-                Vector3 axis = ReplaceVisual(longLog, Load(bundle, "duskwoodlog"), true, logger, out longLength);
                 TreeLog longData = Require<TreeLog>(longLog);
                 longData.m_health = 60f;
                 longData.m_minToolTier = BronzeTier;
                 longData.m_subLogPrefab = shortLog;
                 longData.m_dropWhenDestroyed = new DropTable();
+
+                Destructible stumpData = Require<Destructible>(stump);
+                stumpData.m_health = 80f;
+                stumpData.m_minToolTier = BronzeTier;
+                stumpData.m_destructibleType = DestructibleType.Tree;
+                stumpData.m_spawnWhenDestroyed = null;
+                DropOnDestroyed stumpDrops = Require<DropOnDestroyed>(stump);
+                stumpDrops.m_dropWhenDestroyed = Drops(wood, duskwood, 2, 2);
+
+                TreeBase treeData = Require<TreeBase>(tree);
+                treeData.m_health = 80f;
+                treeData.m_minToolTier = BronzeTier;
+                treeData.m_logPrefab = longLog;
+                treeData.m_stubPrefab = stump;
+                treeData.m_dropWhenDestroyed = new DropTable();
+                treeData.m_spawnOnDamage = null;
+            }
+            catch (Exception ex)
+            {
+                logger.LogError("Duskwood tree registration failed: " + ex);
+                return;
+            }
+
+            // Looks: each step in its own try/catch. A failure logs an error and keeps the donor look.
+            float ignoredLength;
+            Step("short log", logger, () => ReplaceVisual(shortLog, Load(bundle, "duskwoodshortlog"), true, logger, out ignoredLength));
+            Step("long log", logger, () =>
+            {
+                float longLength;
+                Vector3 axis = ReplaceVisual(longLog, Load(bundle, "duskwoodlog"), true, logger, out longLength);
+                TreeLog longData = Require<TreeLog>(longLog);
                 // Keep the native split point rotations; resize their separation for our model.
                 if (longData.m_subLogPoints == null || longData.m_subLogPoints.Length != 2)
                     throw new InvalidOperationException("Expected two native Birch split points.");
@@ -93,29 +129,14 @@ namespace Weblands
                     + ", suggested from authored capsule (height/4)=" + (longLength * 0.25f));
                 a.position = longLog.transform.TransformPoint(middle - direction * SplitHalfSpacing);
                 b.position = longLog.transform.TransformPoint(middle + direction * SplitHalfSpacing);
+            });
+            Step("stump", logger, () => ReplaceVisual(stump, Load(bundle, "duskwoodstump"), false, logger, out ignoredLength));
+            Step("tree", logger, () => ReplaceVisual(tree, Load(bundle, "duskwoodtree"), false, logger, out ignoredLength));
 
-                GameObject stump = Clone(pm, stumpSource, "StumpDuskwood_Weblands");
-                ReplaceVisual(stump, Load(bundle, "duskwoodstump"), false, logger, out ignoredLength);
-                Destructible stumpData = Require<Destructible>(stump);
-                stumpData.m_health = 80f;
-                stumpData.m_minToolTier = BronzeTier;
-                stumpData.m_destructibleType = DestructibleType.Tree;
-                stumpData.m_spawnWhenDestroyed = null;
-                DropOnDestroyed stumpDrops = Require<DropOnDestroyed>(stump);
-                stumpDrops.m_dropWhenDestroyed = Drops(wood, duskwood, 2, 2);
-
-                GameObject tree = Clone(pm, source, "TreeDuskwood_Weblands");
-                ReplaceVisual(tree, Load(bundle, "duskwoodtree"), false, logger, out ignoredLength);
-                TreeBase treeData = Require<TreeBase>(tree);
-                treeData.m_health = 80f;
-                treeData.m_minToolTier = BronzeTier;
-                treeData.m_logPrefab = longLog;
-                treeData.m_stubPrefab = stump;
-                treeData.m_dropWhenDestroyed = new DropTable();
-                treeData.m_spawnOnDamage = null;
-
-                // Strip the donor's Birch effects from the clones only (never from the vanilla prefabs),
-                // and confirm the vanilla effect lists were not touched.
+            // Strip the donor's Birch effects from the clones only (never from the vanilla prefabs),
+            // and confirm the vanilla effect lists were not touched.
+            Step("effects", logger, () =>
+            {
                 int donorEffectsBefore = CountEffects(source) + CountEffects(longSource) + CountEffects(shortSource) + CountEffects(stumpSource);
                 StripDonorEffects(shortLog, "short log", logger);
                 StripDonorEffects(longLog, "long log", logger);
@@ -126,28 +147,39 @@ namespace Weblands
                     logger.LogError("Donor effect lists changed (" + donorEffectsBefore + " -> " + donorEffectsAfter + "); the clones share data with the vanilla prefabs.");
                 else
                     logger.LogInfo("Donor effect entries unchanged: " + donorEffectsBefore);
+            });
 
-                // Diagnostics: dump the finished clones so the final state is visible.
-                // Set custom Duskwood display names.
+            // Set custom Duskwood display names.
+            Step("display names", logger, () =>
+            {
                 Require<HoverText>(tree).m_text = "Duskwood";
                 Require<HoverText>(longLog).m_text = "Duskwood Log";
                 Require<HoverText>(shortLog).m_text = "Duskwood Log";
                 Require<HoverText>(stump).m_text = "Duskwood Stump";
-                Dump("result tree", tree, logger);
-                Dump("result long log", longLog, logger);
-                Dump("result short log", shortLog, logger);
-                Dump("result stump", stump, logger);
+            });
 
-                foreach (GameObject prefab in new[] { shortLog, longLog, stump, tree })
-                {
-                    pm.AddPrefab(new CustomPrefab(prefab, false));
-                    logger.LogInfo("Registered Duskwood harvesting prefab: " + prefab.name);
-                }
-            }
+            // Diagnostics: dump the finished clones so the final state is visible.
+            Dump("result tree", tree, logger);
+            Dump("result long log", longLog, logger);
+            Dump("result short log", shortLog, logger);
+            Dump("result stump", stump, logger);
+        }
+
+        private static void Step(string label, ManualLogSource logger, Action step)
+        {
+            try { step(); }
             catch (Exception ex)
             {
-                logger.LogError("Duskwood tree registration failed: " + ex);
+                logger.LogError("Duskwood " + label + " setup failed; the prefab stays registered with the Birch look: " + ex);
             }
+        }
+
+        private static GameObject CloneAndRegister(PrefabManager pm, GameObject source, string name, ManualLogSource logger)
+        {
+            GameObject prefab = Clone(pm, source, name);
+            pm.AddPrefab(new CustomPrefab(prefab, false));
+            logger.LogInfo("Registered Duskwood harvesting prefab: " + prefab.name);
+            return prefab;
         }
 
         private static T Require<T>(GameObject obj) where T : Component
